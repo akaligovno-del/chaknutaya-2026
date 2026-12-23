@@ -2378,15 +2378,14 @@
         return { demo: true };
       }
 
-      const { data, error } = await supabaseClient
+      const { error } = await supabaseClient
         .from('votes')
-        .insert([payload])
-        .select();
+        .insert([payload]);
 
       if (error) {
         throw error;
       }
-      return { demo: false, data };
+      return { demo: false };
     }
 
     function openThankYouModal({ demo = false } = {}) {
