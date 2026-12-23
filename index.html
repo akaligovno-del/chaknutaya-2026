@@ -945,6 +945,70 @@
       .side-edge-cluster.left { left: -20px; }
       .side-edge-cluster.right { right: -20px; transform: scaleX(-1); }
     }
+    .peeking-jester-btn {
+      position: absolute;
+      right: -24px;
+      bottom: 8px;
+      z-index: 38;
+      width: 128px;
+      height: 156px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transform: translateX(14px) rotate(-6deg);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
+      filter: drop-shadow(-6px 8px 18px rgba(0, 0, 0, 0.82));
+      outline: none;
+    }
+    .peeking-jester-btn:hover,
+    .peeking-jester-btn:focus-visible {
+      transform: translateX(4px) rotate(-2deg) scale(1.03);
+      filter: drop-shadow(-8px 10px 26px rgba(245, 215, 122, 0.35));
+    }
+    @keyframes jester-peek-bounce {
+      0%, 100% { transform: translateX(6px) rotate(-3deg) scale(1); }
+      35% { transform: translateX(-4px) rotate(5deg) scale(1.06); }
+      70% { transform: translateX(14px) rotate(-8deg) scale(0.97); }
+    }
+    .peeking-jester-btn.is-laughing {
+      animation: jester-peek-bounce 0.55s ease;
+    }
+    .peeking-jester-bubble {
+      position: absolute;
+      right: 92px;
+      bottom: 116px;
+      z-index: 39;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 6, 10, 0.95);
+      border: 1px solid rgba(245, 215, 122, 0.75);
+      color: #fff1b8;
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+    .peeking-jester-bubble.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 639px) {
+      .peeking-jester-btn {
+        right: -30px;
+        bottom: 72px;
+        width: 76px;
+        height: 90px;
+      }
+      .peeking-jester-bubble {
+        right: 58px;
+        bottom: 138px;
+      }
+    }
+
     .crystal-pulse {
       animation: crystal-glint 3.6s ease-in-out infinite;
     }
@@ -1136,9 +1200,14 @@
         <span>Премьера • шако-премия</span>
         <span>🎭</span>
       </div>
-      <h2 class="font-display text-3xl sm:text-5xl font-extrabold gold-text mb-6">
-        «Чакнутая премия 2026»
-      </h2>
+      <div class="mb-6 flex justify-center">
+        <img
+          src="logo-award.png"
+          alt="Логотип премии"
+          class="max-h-36 sm:max-h-48 w-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)]"
+          onerror="this.style.display='none';"
+        />
+      </div>
       <button id="openCurtainBtn" type="button" class="btn-gold px-9 py-4 rounded-2xl text-sm sm:text-base uppercase">
         ✦ Поднять занавес
       </button>
@@ -1147,6 +1216,7 @@
 
   <!-- Аудио-заглушка для будущего трека -->
   <audio id="bgMusic" src="audio/bg-music.mp3" loop preload="auto"></audio>
+  <audio id="jesterSound" src="audio/jester-laugh.mp3" preload="auto"></audio>
 
     <!-- Боковой декор по краям страницы (статичный при скролле) -->
   <div id="sideEdgesDecor" aria-hidden="true">
@@ -1164,11 +1234,8 @@
   <!-- Фиксированная шапка с прогрессом -->
   <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-[#120305]/90 border-b border-[#d4af37]/35">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="#hero" class="flex items-center gap-2">
-        <span class="text-xl">🎪</span>
-        <span class="text-lg sm:text-xl tracking-wide gold-text">
-          Чакнутая премия 2026
-        </span>
+      <a href="#hero" class="flex items-center gap-2" aria-label="На главную">
+        <img src="logo-award.png" alt="Логотип премии" class="h-8 sm:h-9 w-auto object-contain" onerror="this.style.display='none';" />
       </a>
 
       <div class="flex items-center gap-2.5 sm:gap-4">
@@ -1245,7 +1312,7 @@
             </div>
 
             <div class="ticket-video-frame mb-5">
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/i-uW1_ofJo4?si=eq2eKZSiE1rKTPD7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/Uwk-0V175_s?si=1tzQxpqrHE6ZbbVG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
 
             <label class="flex items-start gap-3 cursor-pointer select-none mb-6 group">
@@ -1271,7 +1338,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <p class="text-[11px] uppercase tracking-[0.22em] text-[#d4af37]">✦ Зал славы • шако-премия ✦</p>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold gold-text">Победители прошлых лет</h2>
+                <h2 class="font-display text-4xl sm:text-6xl font-bold gold-text">Победители прошлых лет</h2>
               </div>
               <span aria-disabled="true" class="year-pill is-active px-4 py-1.5 rounded-full text-xs font-extrabold tracking-widest border border-[#d4af37]/70 select-none pointer-events-none">
                 2025
@@ -1289,7 +1356,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <p class="text-[11px] uppercase tracking-[0.22em] text-[#d4af37]">✦ Засекреченный зал • шако-премия ✦</p>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold gold-text">Победители 2026</h2>
+                <h2 class="font-display text-4xl sm:text-6xl font-bold gold-text">Победители 2026</h2>
               </div>
               <span aria-disabled="true" class="year-pill is-active px-4 py-1.5 rounded-full text-xs font-extrabold tracking-widest border border-[#d4af37]/70 select-none pointer-events-none">
                 2026
@@ -1340,6 +1407,9 @@
                     </defs>
                   </svg>
                   <div class="winners-2026-plaque">
+                    <p class="font-display text-2xl sm:text-3xl font-bold gold-text leading-tight mb-1">
+                      Чакнутая премия 2026
+                    </p>
                     <p class="font-display text-sm sm:text-base font-bold text-[#fff3c4]">
                       Победителей узнаешь 30 декабря, хи-хи
                     </p>
@@ -1456,10 +1526,29 @@
       </div>
     </section>
 
-    <footer class="reveal-item border-t border-[#d4af37]/20 bg-[#0d0204]/90 py-8 px-4 text-center text-xs text-[#d4af37]/70">
+    <footer class="relative reveal-item border-t border-[#d4af37]/20 bg-[#0d0204]/90 py-8 px-4 text-center text-xs text-[#d4af37]/70 overflow-visible">
       <p class="font-cinzel tracking-[0.18em] uppercase mb-1">«Чакнутая премия 2026» • шако-премия</p>
       <p class="text-[#e8d5ae]/55">Сделано для своих. Все совпадения легендарны. 🏆</p>
       <p class="text-[#f5d77a]/85 mt-2">С любовью от Пихто ❤️</p>
+      <!-- Выглядывающий шут, закреплённый внизу страницы у правого края -->
+      <div id="peekingJesterBubble" class="peeking-jester-bubble" aria-hidden="true">🃏 Хи-хи!</div>
+      <button
+        id="peekingJesterBtn"
+        type="button"
+        class="peeking-jester-btn"
+        aria-label="Шут выглядывает — нажми для звука"
+        title="Нажми на шута"
+      >
+        <img
+          src="jester-peek.png"
+          alt="Выглядывающий шут"
+          class="w-full h-full object-contain pointer-events-none"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <svg class="hidden w-full h-full pointer-events-none" viewBox="0 0 64 64" aria-hidden="true">
+          <use href="#svg-jester-hat"></use>
+        </svg>
+      </button>
     </footer>
   </main>
 
@@ -1469,7 +1558,7 @@
       <div class="px-6 py-5 border-b border-[#d4af37]/30 bg-gradient-to-r from-[#3a070d] via-[#1c0407] to-[#3a070d] flex items-center justify-between">
         <div>
           <p id="modalSubtitle" class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Бюллетень принят</p>
-          <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold gold-text">Спасибо, ваш голос учтён! 🏆</h3>
+          <h3 id="modalTitle" class="font-display text-4xl sm:text-6xl font-bold gold-text">Спасибо, ваш голос учтён! 🏆</h3>
         </div>
         <button id="closeModalBtn" type="button" class="w-9 h-9 rounded-full border border-[#d4af37]/50 bg-[#260509] hover:bg-[#520b12] text-[#f5d77a] text-lg flex items-center justify-center transition">
           ✕
@@ -1522,14 +1611,14 @@
 
     // === ДАННЫЕ ПРЕМИИ ===
     const nominees = [
-      { name: 'Артур',  initials: 'АР', mask: '🎭', accent: '#9e1418', avatar: 'avatars/arthur.jpg' },
-      { name: 'Катя',   initials: 'КТ', mask: '👑', accent: '#b01c2e', avatar: 'avatars/katya.jpg' },
-      { name: 'Артем',  initials: 'АМ', mask: '🃏', accent: '#800d14', avatar: 'avatars/artem.jpg' },
-      { name: 'Люба',   initials: 'ЛБ', mask: '✨', accent: '#9c2026', avatar: 'avatars/lyuba.jpg' },
-      { name: 'Пихто',  initials: 'ПХ', mask: '🎪', accent: '#750c12', avatar: 'avatars/pikhto.jpg' },
-      { name: 'Гиря',   initials: 'ГР', mask: '🦁', accent: '#8d1518', avatar: 'avatars/girya.jpg' },
-      { name: 'Слава',  initials: 'СЛ', mask: '🔥', accent: '#a4161a', avatar: 'avatars/slava.jpg' },
-      { name: 'Кирилл', initials: 'КР', mask: '🎩', accent: '#6d0a10', avatar: 'avatars/kirill.jpg' }
+      { name: 'Артур',  initials: 'АР', mask: '🎭', accent: '#9e1418', avatar: 'Avatars/arthur.jpg' },
+      { name: 'Катя',   initials: 'КТ', mask: '👑', accent: '#b01c2e', avatar: 'Avatars/katya.jpg' },
+      { name: 'Артем',  initials: 'АМ', mask: '🃏', accent: '#800d14', avatar: 'Avatars/artem.jpg' },
+      { name: 'Люба',   initials: 'ЛБ', mask: '✨', accent: '#9c2026', avatar: 'Avatars/lyuba.jpg' },
+      { name: 'Пихто',  initials: 'ПХ', mask: '🎪', accent: '#750c12', avatar: 'Avatars/pikhto.jpg' },
+      { name: 'Гиря',   initials: 'ГР', mask: '🦁', accent: '#8d1518', avatar: 'Avatars/girya.jpg' },
+      { name: 'Слава',  initials: 'СЛ', mask: '🔥', accent: '#a4161a', avatar: 'Avatars/slava.jpg' },
+      { name: 'Кирилл', initials: 'КР', mask: '🎩', accent: '#6d0a10', avatar: 'Avatars/kirill.jpg' }
     ];
 
     const nominations = [
@@ -2166,7 +2255,7 @@
                 </span>
                 <span class="text-2xl">${nom.emoji}</span>
               </div>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold gold-text">${escapeHtml(nom.title)}</h2>
+              <h2 class="font-display text-4xl sm:text-6xl font-bold gold-text">${escapeHtml(nom.title)}</h2>
             </div>
             <p class="text-xs sm:text-sm text-[#e8d5ae]/80 max-w-xl md:mr-auto md:pl-2 text-left leading-relaxed">${escapeHtml(nom.description)}</p>
           </div>
@@ -2771,6 +2860,12 @@
 
     // === ИНИЦИАЛИЗАЦИЯ ===
     applySavedSessionBeforeInit();
+    // Если шатёр или ленточки уже были скрыты в localStorage, но пользователь открыл страницу заново —
+    // оставляем защиту от повторного голосования, но не скрываем входной экран при ?reset=1
+    if (new URLSearchParams(location.search).get('reset') === '1') {
+      try { localStorage.removeItem(SESSION_STATE_KEY); } catch {}
+      location.replace(location.pathname);
+    }
     renderPastWinners();
     renderNominations();
     renderPredictionChips();
@@ -2808,6 +2903,62 @@
     }
     layoutStaticSideEdges();
     window.addEventListener('resize', layoutStaticSideEdges);
+
+    // Интерактивный шут у правой стенки
+    const peekingJesterBtn = document.getElementById('peekingJesterBtn');
+    const peekingJesterBubble = document.getElementById('peekingJesterBubble');
+    const jesterSound = document.getElementById('jesterSound');
+    let jesterBubbleTimer = null;
+
+    function playJesterFallbackSound() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [587.33, 783.99, 659.25, 987.77];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const t = now + i * 0.065;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.07, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      });
+    }
+
+    peekingJesterBtn?.addEventListener('click', (e) => {
+      const rect = peekingJesterBtn.getBoundingClientRect();
+      createBurst(rect.left + rect.width * 0.35, rect.top + rect.height * 0.45, 18, ['#f5d77a', '#ef4444', '#fff3c4']);
+
+      peekingJesterBtn.classList.remove('is-laughing');
+      void peekingJesterBtn.offsetWidth;
+      peekingJesterBtn.classList.add('is-laughing');
+
+      if (peekingJesterBubble) {
+        const phrases = ['🃏 Хи-хи!', '🎭 Не туда жмёшь!', '🔔 Дзинь!', '✨ Ещё разок!'];
+        peekingJesterBubble.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+        peekingJesterBubble.classList.add('is-visible');
+        clearTimeout(jesterBubbleTimer);
+        jesterBubbleTimer = setTimeout(() => {
+          peekingJesterBubble.classList.remove('is-visible');
+        }, 1600);
+      }
+
+      if (jesterSound && jesterSound.getAttribute('src')) {
+        jesterSound.currentTime = 0;
+        jesterSound.volume = 0.7;
+        jesterSound.play().catch(() => {
+          playJesterFallbackSound();
+        });
+      } else {
+        playJesterFallbackSound();
+      }
+    });
     console.log('ticket-panel marginTop:', getComputedStyle(document.getElementById('ticket-panel')).marginTop);
   </script>
 </body>
