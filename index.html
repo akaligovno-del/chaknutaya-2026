@@ -1780,6 +1780,7 @@
   <audio id="jesterAudio3" src="audio/jester-3.mp3" preload="auto"></audio>
   <audio id="jesterAudio6" src="audio/jester-6.mp3" preload="auto"></audio>
   <audio id="jesterAudio9" src="audio/jester-9.mp3" preload="auto"></audio>
+  <audio id="thankYouSound" preload="auto"></audio>
 
 
   <!-- Фоновые кластеры кристаллов (10 штук по всему фону) -->
@@ -2747,6 +2748,47 @@
       playRibbonSnipSound(true);
     }
 
+    function playThankYouSound() {
+      const exts = ['.mp3', '.m4a', '.ogg', '.wav'];
+      const prevMusicVolume = bgMusic ? bgMusic.volume : null;
+      let settled = false;
+
+      const restoreMusic = () => {
+        if (settled) return;
+        settled = true;
+        if (bgMusic && prevMusicVolume !== null && !isMusicMuted) {
+          bgMusic.volume = prevMusicVolume;
+        }
+      };
+
+      const tryPlay = (extIdx) => {
+        if (extIdx >= exts.length) {
+          restoreMusic();
+          return;
+        }
+        const audioEl = document.getElementById('thankYouSound') || new Audio();
+        audioEl.pause();
+        audioEl.src = 'audio/spasibo' + exts[extIdx];
+        audioEl.currentTime = 0;
+        audioEl.volume = 0.95;
+        audioEl.load();
+
+        audioEl.onended = restoreMusic;
+        audioEl.onerror = () => tryPlay(extIdx + 1);
+
+        if (bgMusic && !bgMusic.paused && !isMusicMuted) {
+          bgMusic.volume = Math.min(prevMusicVolume ?? MUSIC_VOLUME, 0.04);
+        }
+
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => tryPlay(extIdx + 1));
+        }
+      };
+
+      tryPlay(0);
+    }
+
     function playRibbonUntieSound() {
       const ctx = ensureAudioContext();
       if (!ctx) return;
@@ -3261,6 +3303,7 @@
       try {
         const result = await submitVoteToSupabase(payload);
         if (!result.demo) { lockVotingLocally(); }
+        playThankYouSound();
         playFireworkSound(5);
         launchFireworksSalute(6);
         openThankYouModal({ demo: result.demo });
