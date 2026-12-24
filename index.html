@@ -7,14 +7,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://akaligovno-del.github.io/chaknutaya-2026/" />
   <meta property="og:title" content="«Чакнутая премия 2026» — Церемония награждения" />
-  <meta property="og:description" content="Выбери победителей в 10 шакнутых номинациях и отправь голос — всё запишется автоматически." />
-  <meta property="og:image" content="https://akaligovno-del.github.io/chaknutaya-2026/bg-award.jpg" />
+  <meta property="og:description" content="Выбери победителей в 10 шакнутых номинациях и отправь голос." />
+  <meta property="og:image" content="https://akaligovno-del.github.io/chaknutaya-2026/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="«Чакнутая премия 2026» — Церемония награждения" />
-  <meta name="twitter:description" content="Выбери победителей в 10 шакнутых номинациях и отправь голос — всё запишется автоматически." />
-  <meta name="twitter:image" content="https://akaligovno-del.github.io/chaknutaya-2026/bg-award.jpg" />
+  <meta name="twitter:description" content="Выбери победителей в 10 шакнутых номинациях и отправь голос." />
+  <meta name="twitter:image" content="https://akaligovno-del.github.io/chaknutaya-2026/og-image.jpg" />
   <title>«Чакнутая премия 2026» — Церемония награждения</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1858,7 +1858,7 @@
 
         <div id="ticket-panel" class="w-full max-w-none mx-auto scroll-mt-24 mt-44 sm:mt-56">
           <p class="text-lg sm:text-2xl text-[#f3e3c3]/90 max-w-3xl mx-auto leading-relaxed mb-12">
-            Добро пожаловать на церемонию! Выбери победителей в 10 шакнутых номинациях и отправь голос — всё запишется автоматически. 🏆
+            Добро пожаловать на церемонию! Выбери победителей в 10 шакнутых номинациях и отправь голос. 🏆
           </p>
 
           <div class="ticket-box reveal-item rounded-3xl p-8 sm:p-12 max-w-4xl mx-auto mt-10 mb-14 text-left">
@@ -2138,9 +2138,6 @@
           ✓ Ответ записан автоматически — вкладку можно закрывать.
         </span>
         <div class="flex items-center gap-2.5 w-full sm:w-auto">
-          <button id="copyBallotBtn" type="button" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-[#d4af37]/60 bg-[#2b060a] hover:bg-[#490b12] text-[#fff1b8] text-xs sm:text-sm font-semibold transition">
-            📋 Скопировать бюллетень
-          </button>
           <button id="closeModalActionBtn" type="button" class="btn-gold w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm uppercase">
             Отлично! 🎆
           </button>
@@ -2599,7 +2596,6 @@
     const modalFooterNote = document.getElementById('modalFooterNote');
     const closeModalBtn = document.getElementById('closeModalBtn');
     const closeModalActionBtn = document.getElementById('closeModalActionBtn');
-    const copyBallotBtn = document.getElementById('copyBallotBtn');
     const toast = document.getElementById('toast');
 
     // === СИНТЕЗАТОР ЗВУКОВ (WEB AUDIO API) ===
@@ -3196,20 +3192,6 @@
       }
     }
 
-    // === ФОРМИРОВАНИЕ ТЕКСТА БЮЛЛЕТЕНЯ ===
-    function buildBallotText() {
-      const lines = ['🎪 «Чакнутая премия 2026» — Мой бюллетень', ''];
-      nominations.forEach((nom) => {
-        lines.push(`${nom.emoji} ${nom.title}: ${state.votes[nom.id] || '—'}`);
-      });
-      const preds = Array.from(state.predictions);
-      lines.push('', `🤔 Прогноз на себя: ${preds.length ? preds.join(', ') : 'не указан'}`);
-      if (state.bonusNote.trim()) {
-        lines.push(`💬 Комментарий: ${state.bonusNote.trim()}`);
-      }
-      return lines.join('\n');
-    }
-
     // === ОТПРАВКА В SUPABASE ===
     async function submitVoteToSupabase(payload) {
       if (isDemoMode || !supabaseClient) {
@@ -3363,22 +3345,6 @@
     closeModalActionBtn.addEventListener('click', closeModal);
     resultsModal.addEventListener('click', (e) => {
       if (e.target === resultsModal) closeModal();
-    });
-
-    copyBallotBtn.addEventListener('click', async () => {
-      const text = buildBallotText();
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast('Бюллетень скопирован!');
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        showToast('Бюллетень скопирован!');
-      }
     });
 
     // === ФЕЙЕРВЕРКИ И ИСКРЫ ===
