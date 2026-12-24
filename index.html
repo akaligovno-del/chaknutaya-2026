@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Open Graph / Twitter Card для превью ссылки на GitHub Pages -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://akaligovno-del.github.io/chaknutaya-2026/" />
+  <meta property="og:title" content="«Чакнутая премия 2026» — Церемония награждения" />
+  <meta property="og:description" content="Выбери победителей в 10 шакнутых номинациях и отправь голос — всё запишется автоматически." />
+  <meta property="og:image" content="https://akaligovno-del.github.io/chaknutaya-2026/bg-award.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="«Чакнутая премия 2026» — Церемония награждения" />
+  <meta name="twitter:description" content="Выбери победителей в 10 шакнутых номинациях и отправь голос — всё запишется автоматически." />
+  <meta name="twitter:image" content="https://akaligovno-del.github.io/chaknutaya-2026/bg-award.jpg" />
   <title>«Чакнутая премия 2026» — Церемония награждения</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,6 +48,62 @@
 
     .font-display { font-family: 'Playfair Display', 'Cinzel', serif; }
     .font-cinzel { font-family: 'Cinzel', 'Playfair Display', serif; }
+
+    /* Полосатый фон шатра под bg-award.png до самого низа страницы */
+    #tentBgLayer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: 72vh;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .tent-bg-tile {
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(128, 10, 22, 0.72) 0px,
+          rgba(165, 16, 30, 0.76) 36px,
+          rgba(28, 4, 8, 0.88) 36px,
+          rgba(56, 6, 12, 0.86) 72px
+        ),
+        url('bg-stripes.jpg') repeat;
+      background-size: auto, 340px 340px;
+      background-blend-mode: multiply;
+    }
+    .tent-bg-tile img {
+      display: none;
+    }
+    #tentBgLayer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg,
+          rgba(6, 1, 2, 1) 0%,
+          rgba(6, 1, 2, 1) 3.5%,
+          rgba(8, 2, 3, 0.97) 7%,
+          rgba(16, 3, 6, 0.72) 13%,
+          rgba(28, 5, 10, 0.46) 24%,
+          rgba(18, 3, 7, 0.68) 54%,
+          rgba(10, 2, 4, 0.90) 80%,
+          rgba(7, 2, 3, 0.985) 100%
+        ),
+        linear-gradient(90deg,
+          rgba(7, 2, 3, 0.78) 0%,
+          rgba(7, 2, 3, 0.12) 14%,
+          rgba(7, 2, 3, 0.12) 86%,
+          rgba(7, 2, 3, 0.78) 100%
+        );
+    }
 
     /* Лёгкая виньетка поверх фонового постера, чтобы текст билета читался */
     .circus-stripes {
@@ -113,27 +181,26 @@
       border: 0;
     }
 
-    /* Билет жюри */
+    /* Билет жюри (без золотой окантовки, фон слегка увеличен на ~8%) */
     .ticket-box {
       position: relative;
-      background: linear-gradient(135deg, #2d060b 0%, #160305 100%);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), inset 0 0 28px rgba(179, 18, 23, 0.26);
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(14, 3, 5, 0.70) 0%, rgba(14, 3, 5, 0.52) 48%, rgba(10, 2, 4, 0.82) 100%),
+        url('ticket-jury.png') center / 108% auto no-repeat;
+      border: none;
+      border-image: none;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+    }
+    .ticket-box > * {
+      position: relative;
+      z-index: 1;
     }
     .ticket-box::before,
     .ticket-box::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      background: #0d0304;
-      border: 1.5px solid var(--gold);
-      transform: translateY(-50%);
+      content: none;
+      display: none;
     }
-    .ticket-box::before { left: -13px; }
-    .ticket-box::after { right: -13px; }
 
     /* Золотая кнопка */
     .btn-gold {
@@ -156,24 +223,71 @@
       filter: grayscale(0.35);
     }
 
+    /* Рамка-билет с шутами по краям карточек номинантов и победителей 2025 (без золотой окантовки и подсветки) */
+    .nominee-card,
+    .winner-slide {
+      border: none !important;
+      border-image: none !important;
+      border-color: transparent !important;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
+    }
+    .nominee-card::before,
+    .winner-slide::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: url('card-jester-frame.png') center / 100% 100% no-repeat;
+      filter: brightness(0.92) contrast(1.08) saturate(1.05);
+      mix-blend-mode: screen;
+      opacity: 0.42;
+      z-index: 1;
+    }
+    .nominee-card > *,
+    .winner-slide > * {
+      position: relative;
+      z-index: 2;
+    }
+    .nominee-card.selected {
+      border: none !important;
+      border-image: none !important;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.82);
+    }
+    .nominee-card.selected::before {
+      filter: brightness(1.16) contrast(1.12) saturate(1.15);
+      opacity: 0.62;
+    }
+    .winner-slide {
+      min-height: 349px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .winners-2026-blurred .winner-slide {
+      min-height: 260px;
+    }
+
     /* Карточка кандидата */
     .nominee-card {
       position: relative;
+      width: 105%;
+      justify-self: center;
+      min-height: calc(100% * 1.05);
       background: linear-gradient(180deg, rgba(46, 8, 13, 0.88) 0%, rgba(18, 4, 6, 0.97) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      border: none;
       transition: all 0.22s ease;
       cursor: pointer;
       overflow: hidden;
     }
     .nominee-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(245, 215, 122, 0.85);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(212, 175, 55, 0.18);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.78);
     }
     .nominee-card.selected {
       background: linear-gradient(160deg, rgba(139, 0, 0, 0.62) 0%, rgba(36, 8, 10, 0.99) 100%);
-      border-color: #f5d77a;
-      box-shadow: 0 0 0 1px rgba(245, 215, 122, 0.75), 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 26px rgba(212, 175, 55, 0.38);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.82);
       transform: translateY(-2px) scale(1.015);
     }
     .selected-badge {
@@ -184,6 +298,46 @@
     .nominee-card.selected .selected-badge {
       opacity: 1;
       transform: translateY(0) scale(1);
+    }
+
+    /* 3D-наклон карточки кандидата при наведении */
+    .nominee-grid-3d {
+      perspective: 1150px;
+    }
+    .nominee-card {
+      transform-style: preserve-3d;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --card-scale: 1;
+    }
+    .deco-frame.is-visible .nominee-card, .nominee-card.is-visible {
+      transform: translateY(0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(var(--card-scale));
+    }
+    .deco-frame.is-visible .nominee-card:hover {
+      --card-scale: 1.03;
+    }
+    .deco-frame.is-visible .nominee-card.selected {
+      --card-scale: 1.025;
+    }
+
+    /* Анимация «вспышки» при выборе кандидата */
+    @keyframes nominee-pick-pop {
+      0% { transform: translateY(0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(0.92); filter: brightness(1.35); }
+      45% { transform: translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.09); filter: brightness(1.22); }
+      100% { transform: translateY(-2px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.025); filter: brightness(1); }
+    }
+    .nominee-card.just-selected .nominee-avatar-wrap {
+      animation: nominee-pick-pop 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Затухание остальных кандидатов внутри номинации, когда кто-то выбран */
+    .nominee-grid-3d.has-selection .nominee-card:not(.selected) {
+      opacity: 0.46;
+      filter: brightness(0.42) saturate(0.65);
+    }
+    .nominee-grid-3d.has-selection .nominee-card:not(.selected):hover {
+      opacity: 0.78;
+      filter: brightness(0.72) saturate(0.85);
     }
 
     /* Чипсы прогноза */
@@ -273,6 +427,34 @@
       padding: 2rem;
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
+    .entry-premiere-badge {
+      font-family: 'Marck Script', 'Cormorant Unicase', 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-style: normal;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff7d6 0%, #f5d77a 28%, #d4af37 58%, #fef08a 82%, #9a7014 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.45)) drop-shadow(0 1px 0 rgba(120, 72, 10, 0.7));
+    }
+    .entry-logo-3x {
+      transform: scale(3);
+      transform-origin: center center;
+      filter:
+        drop-shadow(0 18px 26px rgba(0, 0, 0, 0.88))
+        drop-shadow(0 38px 54px rgba(4, 1, 2, 0.78))
+        drop-shadow(0 6px 12px rgba(0, 0, 0, 0.92))
+        drop-shadow(0 0 28px rgba(212, 175, 55, 0.22));
+    }
+    #openCurtainBtn {
+      font-family: 'Cormorant Unicase', 'Cormorant Garamond', 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-style: italic;
+    }
     #entryCurtain.is-open .entry-curtain-center {
       opacity: 0;
       transform: scale(0.92);
@@ -286,8 +468,8 @@
       transition: filter 0.65s ease, opacity 0.65s ease;
     }
     .lockable-zone.is-locked .lockable-content {
-      filter: blur(2.5px) grayscale(0.3) brightness(0.66);
-      opacity: 0.74;
+      filter: blur(7px) grayscale(0.42) brightness(0.56) contrast(1.08);
+      opacity: 0.78;
       pointer-events: none;
       user-select: none;
     }
@@ -302,7 +484,7 @@
       gap: 12px;
       padding: 20px;
       border-radius: 24px;
-      background: radial-gradient(circle at 50% 50%, rgba(18, 4, 8, 0.35), rgba(7, 2, 3, 0.72));
+      background: radial-gradient(circle at 50% 50%, rgba(18, 4, 8, 0.28), rgba(7, 2, 3, 0.62));
       cursor: pointer;
       overflow: hidden;
       transition: opacity 0.75s ease, visibility 0.75s ease;
@@ -310,31 +492,38 @@
 
     .gift-ribbon {
       position: absolute;
-      left: -14%;
-      right: -14%;
-      height: 28px;
+      left: -24%;
+      right: -24%;
+      height: 164px;
       pointer-events: none;
-      border-top: 2px solid rgba(255, 255, 255, 0.38);
-      border-bottom: 2px solid rgba(0, 0, 0, 0.35);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      background-image: url('lenta2.png');
+      background-position: center;
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mix-blend-mode: screen;
+      border: none;
+      box-shadow: none;
+      filter: contrast(1.16) brightness(1.04) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
       transition: transform 0.95s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.7s ease;
     }
     .gift-ribbon::after {
-      content: '';
-      position: absolute;
-      inset: 5px 0;
-      border-top: 1px dashed rgba(255, 255, 255, 0.5);
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
+      content: none;
+      display: none;
     }
 
     .gift-ribbon.red {
-      background: linear-gradient(90deg, #8b0012 0%, #e02424 30%, #ff5a5f 50%, #c81e1e 75%, #7a0010 100%);
+      filter: hue-rotate(-14deg) saturate(1.35) contrast(1.16) brightness(1.02) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
     }
     .gift-ribbon.green {
-      background: linear-gradient(90deg, #064e3b 0%, #059669 28%, #34d399 50%, #047857 74%, #064e3b 100%);
+      filter: hue-rotate(112deg) saturate(1.25) contrast(1.16) brightness(1.02) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
+    }
+    .gift-ribbon.blue {
+      filter: hue-rotate(196deg) saturate(1.35) contrast(1.16) brightness(1.04) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
     }
     .gift-ribbon.yellow {
-      background: linear-gradient(90deg, #a16207 0%, #eab308 30%, #fef08a 50%, #ca8a04 75%, #854d0e 100%);
+      filter: hue-rotate(18deg) saturate(1.18) contrast(1.18) brightness(1.08) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
     }
 
     /* Несколько лент на разной высоте для секции номинаций */
@@ -414,25 +603,44 @@
       transform: translateY(0) scale(1);
     }
 
-    .nominee-card {
+    .nominee-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
       opacity: 0;
-      transform: translateY(16px) scale(0.975);
+      transition: opacity 0.22s ease;
+      background: radial-gradient(
+        circle at var(--glare-x) var(--glare-y),
+        rgba(255, 244, 198, 0.26) 0%,
+        rgba(212, 175, 55, 0.08) 17%,
+        transparent 34%
+      );
+      z-index: 4;
+    }
+    .nominee-card.is-tilting {
+      transition-delay: 0s !important;
       transition:
         opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.05s linear,
         border-color 0.22s ease,
         box-shadow 0.22s ease,
         background 0.22s ease;
     }
-    .deco-frame.is-visible .nominee-card {
+    .nominee-card.is-tilting::after,
+    .nominee-card.selected::after {
       opacity: 1;
-      transform: translateY(0) scale(1);
+    }
+    .deco-frame.is-visible .nominee-card, .nominee-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(var(--card-scale));
     }
     .deco-frame.is-visible .nominee-card:hover {
-      transform: translateY(-3px) scale(1);
+      --card-scale: 1.035;
     }
     .deco-frame.is-visible .nominee-card.selected {
-      transform: translateY(-2px) scale(1.015);
+      --card-scale: 1.025;
     }
 
     /* === МИНИ-ИГРА: 3 РАЗНОЦВЕТНЫЕ ЛЕНТОЧКИ НА ВЕСЬ ЭКРАН ПЕРЕД ШАТРОМ === */
@@ -496,52 +704,39 @@
     .cut-ribbon-half {
       position: relative;
       width: 50%;
-      height: 58px;
-      border-top: 3px solid rgba(255, 245, 214, 0.85);
-      border-bottom: 3px solid rgba(20, 0, 4, 0.85);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72), inset 0 2px 0 rgba(255, 255, 255, 0.42);
+      height: 92px;
+      border: none;
+      box-shadow: none;
+      background-image: url('lenta2.png');
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      mix-blend-mode: screen;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
+    .cut-ribbon-half.left {
+      background-position: left center;
+    }
+    .cut-ribbon-half.right {
+      background-position: right center;
+    }
     .cut-ribbon-half::after {
-      content: '';
-      position: absolute;
-      inset: 10px 0;
-      border-top: 2px dashed rgba(255, 250, 224, 0.65);
-      border-bottom: 2px dashed rgba(255, 250, 224, 0.65);
+      content: none;
+      display: none;
     }
     .lane-top .cut-ribbon-half {
-      background:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0 12px, transparent 12px 24px),
-        linear-gradient(180deg, #ff5c70 0%, #c80e25 48%, #6f000d 100%);
+      filter: hue-rotate(-14deg) saturate(1.35) contrast(1.16) brightness(1.04) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.78));
     }
     .lane-mid .cut-ribbon-half {
-      background:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0 12px, transparent 12px 24px),
-        linear-gradient(180deg, #fef08a 0%, #eab308 50%, #92400e 100%);
+      filter: hue-rotate(196deg) saturate(1.35) contrast(1.16) brightness(1.06) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.78));
     }
     .lane-bot .cut-ribbon-half {
-      background:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0 12px, transparent 12px 24px),
-        linear-gradient(180deg, #6ee7b7 0%, #059669 50%, #064e3b 100%);
+      filter: hue-rotate(112deg) saturate(1.25) contrast(1.16) brightness(1.04) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.78));
     }
     .cut-ribbon-half.left { transform-origin: right center; }
     .cut-ribbon-half.right { transform-origin: left center; }
 
     .cut-ribbon-knot {
-      position: relative;
-      z-index: 4;
-      width: 72px;
-      height: 72px;
-      margin: 0 -18px;
-      border-radius: 9999px;
-      background: radial-gradient(circle at 32% 28%, #fff8dc 0%, #f59e0b 52%, #5c0611 100%);
-      border: 2.5px solid #fff5d6;
-      box-shadow: 0 0 28px rgba(245, 215, 122, 0.68), 0 10px 24px rgba(0, 0, 0, 0.78);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      transition: transform 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.35s ease;
+      display: none;
     }
     .cut-ribbon-notch {
       position: absolute;
@@ -586,8 +781,7 @@
       opacity: 0;
     }
     .cut-ribbon-lane.is-cut .cut-ribbon-knot {
-      transform: scale(0.15) rotate(200deg);
-      opacity: 0;
+      display: none;
     }
 
     /* === ОБНОВЛЁННЫЙ ВХОДНОЙ ШАТЁР (ПОЛОСАТЫЙ КУПОЛ + ЗОЛОТЫЕ ФЕСТОНЫ + ОГНИ) === */
@@ -696,15 +890,24 @@
       align-items: center;
       gap: 8px;
     }
+    .winners-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 28px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
+    }
     .winners-track {
       display: flex;
-      gap: 14px;
+      align-items: center;
+      gap: 16px;
       overflow-x: auto;
-      padding: 8px 6px 10px;
+      padding: 16px 28px 20px;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      flex: 1 1 auto;
-      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
     }
     .winners-track::-webkit-scrollbar {
       display: none;
@@ -720,7 +923,7 @@
       border: 1.5px solid rgba(245, 215, 122, 0.72);
       background: linear-gradient(145deg, rgba(58, 9, 15, 0.96), rgba(18, 3, 6, 0.98));
       color: #f5d77a;
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 700;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
@@ -732,23 +935,65 @@
       background: linear-gradient(135deg, #a81010 0%, #5c060c 100%);
       color: #fff4c8;
     }
+    .winners-track {
+      perspective: 1150px;
+    }
     .winner-slide {
-      flex: 0 0 320px;
-      background: linear-gradient(180deg, rgba(48, 9, 14, 0.94) 0%, rgba(15, 3, 5, 0.98) 100%);
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 336px;
+      scroll-snap-align: center;
+      background: linear-gradient(180deg, rgba(48, 9, 14, 0.95) 0%, rgba(15, 3, 5, 0.99) 100%);
       border: 1px solid rgba(212, 175, 55, 0.42);
       border-radius: 26px;
       padding: 24px;
       text-align: center;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transform-style: preserve-3d;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --glare-x: 50%;
+      --glare-y: 25%;
+      --carousel-scale: 0.93;
+      --carousel-y: 4px;
+      --carousel-opacity: 0.72;
+      opacity: var(--carousel-opacity);
+      transform: translateY(var(--carousel-y)) scale(var(--carousel-scale)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .winner-slide.is-center {
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78);
+    }
+    .winner-slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      background: radial-gradient(
+        circle at var(--glare-x) var(--glare-y),
+        rgba(255, 244, 198, 0.26) 0%,
+        rgba(212, 175, 55, 0.08) 17%,
+        transparent 34%
+      );
+      z-index: 4;
+    }
+    .winner-slide.is-tilting {
+      transition: transform 0.05s linear, box-shadow 0.22s ease;
+    }
+    .winner-slide.is-tilting::after {
+      opacity: 1;
     }
     .winner-slide:hover {
-      transform: translateY(-3px);
-      border-color: #f5d77a;
+      transform: translateY(-3px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.02);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.78);
     }
     /* === ЗАКРЫТЫЙ БЛОК ПОБЕДИТЕЛЕЙ 2026 === */
     .winners-2026-zone {
       position: relative;
       overflow: visible;
+      z-index: 10;
     }
     .winners-2026-zone .panel-decor-layer {
       z-index: 20;
@@ -761,10 +1006,9 @@
     }
     .winners-2026-ribbons {
       position: absolute;
-      top: -136px;
-      bottom: -28px;
-      left: -30px;
-      right: -30px;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 24px;
       z-index: 12;
       display: flex;
       align-items: center;
@@ -772,38 +1016,46 @@
       pointer-events: auto;
     }
     .winners-2026-backdrop {
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      background: radial-gradient(circle at 50% 50%, rgba(12, 3, 5, 0.28), rgba(6, 2, 3, 0.78));
-      pointer-events: none;
+      display: none;
     }
     .gift-cross-ribbon {
       position: absolute;
-      background: linear-gradient(90deg, #9a6b06 0%, #eab308 26%, #fef08a 50%, #ca8a04 76%, #854d0e 100%);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.6);
       pointer-events: none;
+      mix-blend-mode: screen;
+      filter: contrast(1.18) brightness(1.06) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.75));
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      overflow: hidden;
+    }
+    .gift-cross-ribbon .ribbon-seg {
+      flex: 1 0 0;
+      height: 100%;
+      background: url('lenta2.png') center / cover no-repeat;
     }
     .gift-cross-ribbon.h-band {
       left: 0;
       right: 0;
-      width: 100%;
-      height: 36px;
       top: 50%;
+      height: 164px;
       transform: translateY(-50%);
-      border-top: 2px solid rgba(255, 252, 210, 0.72);
-      border-bottom: 2px solid rgba(92, 54, 4, 0.6);
     }
     .gift-cross-ribbon.v-band {
+      left: 50%;
       top: 0;
       bottom: 0;
-      height: 100%;
-      width: 36px;
-      left: 50%;
+      width: 164px;
+      height: auto;
       transform: translateX(-50%);
-      border-left: 2px solid rgba(255, 252, 210, 0.72);
-      border-right: 2px solid rgba(92, 54, 4, 0.6);
-      background: linear-gradient(180deg, #9a6b06 0%, #eab308 26%, #fef08a 50%, #ca8a04 76%, #854d0e 100%);
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .gift-cross-ribbon.v-band .ribbon-seg {
+      width: 100%;
+      flex: 1 0 0;
+      height: auto;
+      background: url('lenta2.png') center / cover no-repeat;
+      transform: rotate(90deg) scale(1.45);
     }
     .yellow-bow-center {
       position: relative;
@@ -846,26 +1098,43 @@
     }
     .winners-2026-cd-num {
       font-family: 'Cinzel', 'Playfair Display', serif;
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 800;
       line-height: 1.05;
       color: #fff3c4;
       font-variant-numeric: tabular-nums;
     }
     .winners-2026-cd-lbl {
-      font-size: 9px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: rgba(245, 215, 122, 0.85);
       margin-top: 3px;
     }
+    .year-pill {
+      font-family: 'Marck Script', 'Cormorant Unicase', 'Cormorant Garamond', serif;
+      font-size: 2.35rem;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      background: linear-gradient(135deg, #fff7d6 0%, #f5d77a 28%, #d4af37 58%, #fef08a 82%, #9a7014 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      border: none;
+      box-shadow: none;
+      filter: drop-shadow(0 3px 12px rgba(212, 175, 55, 0.36)) drop-shadow(0 1px 0 rgba(120, 72, 10, 0.65));
+    }
     .year-pill.is-active {
-      background: linear-gradient(135deg, #f7df8a 0%, #d4af37 55%, #9e7416 100%);
-      color: #160405;
-      border-color: #fff2be;
+      background: linear-gradient(135deg, #fff7d6 0%, #f5d77a 28%, #d4af37 58%, #fef08a 82%, #9a7014 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      border: none;
+      box-shadow: none;
     }
 
-    
     /* === НЕСТАНДАРТНЫЙ ДЕКОР ПЛАШЕК (КРИСТАЛЛЫ, ШАПКИ ШУТА, МАСКИ КЛОУНА) === */
     .panel-decor-layer {
       position: absolute;
@@ -878,7 +1147,7 @@
       position: absolute;
       width: var(--sz, 22px);
       height: calc(var(--sz, 22px) * 1.45);
-      transform: rotate(var(--rot, 0deg));
+      transform: rotate(var(--rot, 0deg)) scaleX(-1);
       filter: drop-shadow(0 0 10px var(--glow, rgba(255, 55, 75, 0.55)));
       opacity: 0.92;
     }
@@ -922,29 +1191,157 @@
       z-index: 3;
       overflow: hidden;
     }
-    .side-edge-cluster {
+    .wall-crystal {
       position: absolute;
-      width: 240px;
-      height: 440px;
-      opacity: 0.96;
-      filter: drop-shadow(0 0 30px rgba(220, 38, 38, 0.45));
+      width: var(--cw, 230px);
+      height: var(--ch, 230px);
+      transform: translateX(var(--tx, 0px)) rotate(var(--rot, 0deg)) scaleX(calc(var(--fx, 1) * -1));
+      transform-origin: var(--origin, center center);
+      mix-blend-mode: screen;
+      filter:
+        drop-shadow(0 0 18px rgba(225, 29, 46, 0.55))
+        drop-shadow(0 0 36px rgba(245, 158, 11, 0.22));
+      opacity: 0.94;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 72% 72% at var(--mask-x, 72%) var(--mask-y, 68%), #000 42%, rgba(0, 0, 0, 0.65) 68%, transparent 96%);
+      mask-image: radial-gradient(ellipse 72% 72% at var(--mask-x, 72%) var(--mask-y, 68%), #000 42%, rgba(0, 0, 0, 0.65) 68%, transparent 96%);
     }
-    .side-edge-cluster.left {
-      left: -28px;
+    .wall-crystal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 18px;
     }
-    .side-edge-cluster.right {
-      right: -28px;
-      transform: scaleX(-1);
+    .wall-crystal.left {
+      left: -108px;
+    }
+    .wall-crystal.right {
+      right: -108px;
     }
     @media (max-width: 639px) {
-      .side-edge-cluster {
-        width: 132px;
-        height: 260px;
+      .wall-crystal {
+        width: calc(var(--cw, 230px) * 0.54);
+        height: calc(var(--ch, 230px) * 0.54);
+      }
+      .wall-crystal.left { left: -72px; }
+      .wall-crystal.right { right: -72px; }
+    }    #bgCrystalsLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .bg-crystal-cluster {
+      position: absolute;
+      width: var(--sz, 220px);
+      height: var(--sz, 220px);
+      border-radius: 9999px;
+      overflow: hidden;
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
+      mix-blend-mode: screen;
+      opacity: var(--op, 0.52);
+      box-shadow: none;
+      filter:
+        drop-shadow(0 0 10px rgba(225, 29, 46, 0.14))
+        brightness(0.96);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 32%, rgba(0, 0, 0, 0.62) 56%, rgba(0, 0, 0, 0.16) 76%, transparent 94%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 32%, rgba(0, 0, 0, 0.62) 56%, rgba(0, 0, 0, 0.16) 76%, transparent 94%);
+      pointer-events: none;
+      will-change: filter, opacity;
+      animation: bg-crystal-rare-glow var(--glow-dur, 9s) ease-in-out var(--glow-delay, 0s) infinite;
+    }
+    .bg-crystal-cluster::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 224, 140, 0.26) 0%, rgba(225, 29, 46, 0.14) 44%, transparent 74%);
+      opacity: 0;
+      pointer-events: none;
+      animation: bg-crystal-halo-flash var(--glow-dur, 9s) ease-in-out var(--glow-delay, 0s) infinite;
+    }
+    @keyframes bg-crystal-halo-flash {
+      0%, 76%, 100% {
+        opacity: 0;
+      }
+      83% {
+        opacity: 0.72;
+      }
+      88% {
+        opacity: 0.12;
+      }
+      92% {
+        opacity: 0.9;
+      }
+    }
+    @keyframes bg-crystal-rare-glow {
+      0%, 76%, 100% {
+        filter:
+          drop-shadow(0 0 10px rgba(225, 29, 46, 0.14))
+          brightness(0.96);
+      }
+      83% {
+        filter:
+          drop-shadow(0 0 28px rgba(255, 70, 90, 0.72))
+          drop-shadow(0 0 48px rgba(255, 210, 100, 0.45))
+          brightness(1.32);
+      }
+      88% {
+        filter:
+          drop-shadow(0 0 14px rgba(225, 29, 46, 0.2))
+          brightness(1.04);
+      }
+      92% {
+        filter:
+          drop-shadow(0 0 34px rgba(255, 95, 105, 0.85))
+          drop-shadow(0 0 56px rgba(255, 228, 140, 0.62))
+          brightness(1.38);
+      }
+    }
+    .crystal-spark {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 0%, #ffe680 48%, rgba(255, 180, 60, 0) 100%);
+      box-shadow: 0 0 10px 2px rgba(255, 220, 110, 0.92), 0 0 16px rgba(255, 90, 95, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      animation: crystal-spark-float var(--spark-dur, 1.9s) ease-out forwards;
+    }
+    @keyframes crystal-spark-float {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.35);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25)) scale(1.15);
+      }
+      72% {
         opacity: 0.88;
       }
-      .side-edge-cluster.left { left: -20px; }
-      .side-edge-cluster.right { right: -20px; transform: scaleX(-1); }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(0.15);
+      }
     }
+    .bg-crystal-cluster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9999px;
+      display: block;
+    }
+    @media (max-width: 639px) {
+      .bg-crystal-cluster {
+        width: calc(var(--sz, 220px) * 0.65);
+        height: calc(var(--sz, 220px) * 0.65);
+      }
+    }
+
     .peeking-jester-btn {
       position: absolute;
       right: -24px;
@@ -1009,8 +1406,46 @@
       }
     }
 
+    .peeking-jester-sos-btn {
+      position: absolute;
+      left: 28px;
+      bottom: calc(-54px - 1cm);
+      z-index: 4;
+      width: 124px;
+      height: 148px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      opacity: 0.72;
+      transform: translateY(14px) rotate(6deg) scaleX(-1);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease, opacity 0.22s ease;
+      filter: brightness(0.45) contrast(1.1) drop-shadow(4px -4px 16px rgba(0, 0, 0, 0.92));
+      outline: none;
+    }
+    .peeking-jester-sos-btn:hover,
+    .peeking-jester-sos-btn:focus-visible {
+      opacity: 0.86;
+      transform: translateY(14px) rotate(6deg) scaleX(-1);
+      filter: brightness(0.62) contrast(1.12) drop-shadow(6px -6px 24px rgba(245, 215, 122, 0.28));
+    }
+    .peeking-jester-sos-btn.is-laughing {
+      animation: jester-peek-bounce 0.55s ease;
+    }
+    @media (max-width: 639px) {
+      .peeking-jester-sos-btn {
+        left: 16px;
+        bottom: calc(-40px - 1cm);
+        width: 78px;
+        height: 92px;
+      }
+    }
+
     .crystal-pulse {
       animation: crystal-glint 3.6s ease-in-out infinite;
+    }
+    .crystal-shard svg {
+      transform: scaleX(-1);
     }
     @keyframes crystal-glint {
       0%, 100% { filter: drop-shadow(0 0 8px var(--glow, rgba(255, 65, 85, 0.45))); }
@@ -1076,18 +1511,142 @@
       animation: hot-nomination-pulse 0.65s ease-in-out 3;
     }
 
-    /* margin-top для #ticket-panel убран для нормальной компоновки */
+    /* Фиксированная кнопка «Наверх» справа */
+    .scroll-top-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(245, 215, 122, 0.85);
+      background: linear-gradient(145deg, rgba(84, 11, 18, 0.95), rgba(18, 3, 6, 0.98));
+      color: #fff3c4;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), 0 0 14px rgba(212, 175, 55, 0.28);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease, border-color 0.2s ease, filter 0.2s ease;
+    }
+    .scroll-top-fab.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .scroll-top-fab:hover {
+      transform: translateY(-2px) scale(1.04);
+      border-color: #fff7d6;
+      filter: brightness(1.08);
+    }
+    @media (max-width: 639px) {
+      .scroll-top-fab {
+        right: 12px;
+        bottom: 14px;
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+    }
+
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #0b0203; }
     ::-webkit-scrollbar-thumb {
       background: linear-gradient(180deg, #8b0000, #d4af37);
       border-radius: 9999px;
     }
+
+    /* === ШУТ-ВЕХИ (3, 6, 9 ВЫБОРОВ) — ПРИКРЕПЛЁН К ЭКРАНУ, ВЫЕЗЖАЕТ СПРАВА === */
+    #jesterMilestoneStage {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .jester-milestone-actor {
+      position: fixed;
+      right: -2cm;
+      bottom: 4vh;
+      width: min(36vw, 440px);
+      height: min(36vh, 420px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      transform: translate3d(115%, 0, 0) scale(0.94);
+      opacity: 0;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    .jester-milestone-actor.is-visible {
+      opacity: 1;
+      transform: translate3d(var(--jester-follow-x, 0px), var(--jester-follow-y, 0px), 0) scale(1);
+    }
+    .jester-milestone-actor.is-speaking .jester-milestone-img-wrap {
+      animation: jester-milestone-talk 0.42s ease-in-out infinite;
+    }
+    .jester-milestone-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      filter:
+        drop-shadow(-12px 14px 32px rgba(0, 0, 0, 0.9))
+        drop-shadow(0 0 24px rgba(245, 215, 122, 0.35));
+      transition: filter 0.25s ease;
+    }
+    .jester-milestone-actor.is-speaking .jester-milestone-img-wrap {
+      filter:
+        drop-shadow(-14px 16px 38px rgba(0, 0, 0, 0.92))
+        drop-shadow(0 0 38px rgba(255, 224, 115, 0.88))
+        drop-shadow(0 0 70px rgba(217, 22, 46, 0.45));
+    }
+    .jester-milestone-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: right bottom;
+      border-radius: 24px 0 0 24px;
+      user-select: none;
+    }
+    @keyframes jester-milestone-talk {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translateY(-10px) rotate(-2.8deg) scale(1.03);
+      }
+      50% {
+        transform: translateY(2px) rotate(2.2deg) scale(0.985);
+      }
+      75% {
+        transform: translateY(-12px) rotate(-1.6deg) scale(1.035);
+      }
+    }
+    @media (max-width: 639px) {
+      .jester-milestone-actor {
+        right: -2cm;
+        width: min(56vw, 260px);
+        height: min(30vh, 250px);
+        bottom: 64px;
+      }
+    }
+
   </style>
 </head>
 <body class="relative antialiased selection:bg-[#b31217] selection:text-[#fff1b8]">
 
-    <!-- SVG-спрайт кристаллов, шапок шута и масок клоунов -->
+  <!-- SVG-спрайт кристаллов, шапок шута и масок клоунов -->
   <svg id="chaoticDecorSprite" class="hidden" aria-hidden="true">
     <symbol id="svg-crystal-ruby" viewBox="0 0 40 60">
       <polygon points="20,2 36,18 31,54 20,59 9,54 4,18" fill="#9e0b1c" stroke="#ff9aa6" stroke-width="1.5"/>
@@ -1164,7 +1723,6 @@
         <button type="button" class="cut-ribbon-hit" aria-label="Разрезать верхнюю ленточку">
           <div class="cut-ribbon-notch"></div>
           <div class="cut-ribbon-half left"></div>
-          <div class="cut-ribbon-knot">✂️</div>
           <div class="cut-ribbon-half right"></div>
         </button>
       </div>
@@ -1172,7 +1730,6 @@
         <button type="button" class="cut-ribbon-hit" aria-label="Разрезать среднюю ленточку">
           <div class="cut-ribbon-notch"></div>
           <div class="cut-ribbon-half left"></div>
-          <div class="cut-ribbon-knot">✂️</div>
           <div class="cut-ribbon-half right"></div>
         </button>
       </div>
@@ -1180,52 +1737,63 @@
         <button type="button" class="cut-ribbon-hit" aria-label="Разрезать нижнюю ленточку">
           <div class="cut-ribbon-notch"></div>
           <div class="cut-ribbon-half left"></div>
-          <div class="cut-ribbon-knot">✂️</div>
           <div class="cut-ribbon-half right"></div>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Шаг 2: входной шатёр (открывается по второму клику + запускает музыку-заглушку) -->
+  <!-- Шаг 2: входной шатёр (открывается по клику + запускает случайную песню из mus1..mus5) -->
   <div id="entryCurtain" role="button" tabindex="0" aria-label="Открыть шатёр церемонии">
     <div class="entry-tent-valance">
       <div class="entry-tent-bulbs"></div>
     </div>
     <div class="entry-curtain-panel entry-curtain-left"></div>
     <div class="entry-curtain-panel entry-curtain-right"></div>
-    <div class="entry-curtain-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/60 bg-[#1a0306]/90 text-xs uppercase tracking-[0.22em] text-[#f5d77a] mb-4">
-        <span>🎪</span>
-        <span>Премьера • шако-премия</span>
-        <span>🎭</span>
-      </div>
-      <div class="mb-6 flex justify-center">
+    <div class="entry-curtain-center -mt-36 sm:-mt-44">
+      <div class="mb-20 flex justify-center">
         <img
           src="logo-award.png"
           alt="Логотип премии"
-          class="max-h-36 sm:max-h-48 w-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)]"
+          class="entry-logo-3x max-h-36 sm:max-h-48 w-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)]"
           onerror="this.style.display='none';"
         />
       </div>
-      <button id="openCurtainBtn" type="button" class="btn-gold px-9 py-4 rounded-2xl text-sm sm:text-base uppercase">
+      <button id="openCurtainBtn" type="button" class="btn-gold px-9 py-4 rounded-2xl text-base sm:text-lg mt-24">
         ✦ Поднять занавес
       </button>
     </div>
   </div>
 
-  <!-- Аудио-заглушка для будущего трека -->
-  <audio id="bgMusic" src="audio/bg-music.mp3" loop preload="auto"></audio>
+  <!-- Плейлист фоновой музыки (mus1..mus5, переключается скриптом в случайном порядке) -->
+  <audio id="bgMusic" preload="auto"></audio>
   <audio id="jesterSound" src="audio/jester-laugh.mp3" preload="auto"></audio>
 
-    <!-- Боковой декор по краям страницы (статичный при скролле) -->
-  <div id="sideEdgesDecor" aria-hidden="true">
-    <div class="side-edge-cluster left" style="top: 420px;"><svg class="w-full h-full"><use href="#svg-side-rock-edge"></use></svg></div>
-    <div class="side-edge-cluster right" style="top: 1120px;"><svg class="w-full h-full"><use href="#svg-side-rock-edge"></use></svg></div>
-    <div class="side-edge-cluster left" style="top: 2050px;"><svg class="w-full h-full"><use href="#svg-side-rock-edge"></use></svg></div>
-    <div class="side-edge-cluster right" style="top: 3050px;"><svg class="w-full h-full"><use href="#svg-side-rock-edge"></use></svg></div>
-    <div class="side-edge-cluster left" style="top: 4150px;"><svg class="w-full h-full"><use href="#svg-side-rock-edge"></use></svg></div>
-    <div class="side-edge-cluster right" style="top: 5250px;"><svg class="w-full h-full"><use href="#svg-side-rock-edge"></use></svg></div>
+  <!-- Отдельный элемент шута-вехи (3 / 6 / 9 выборов) -->
+  <div id="jesterMilestoneStage" aria-hidden="true">
+    <div id="jesterMilestoneActor" class="jester-milestone-actor">
+      <div class="jester-milestone-img-wrap">
+        <img src="jester-milestone.png" alt="Шут" onerror="this.style.display='none';" />
+      </div>
+    </div>
+  </div>
+  <audio id="jesterAudio3" src="audio/jester-3.mp3" preload="auto"></audio>
+  <audio id="jesterAudio6" src="audio/jester-6.mp3" preload="auto"></audio>
+  <audio id="jesterAudio9" src="audio/jester-9.mp3" preload="auto"></audio>
+
+
+  <!-- Фоновые кластеры кристаллов (10 штук по всему фону) -->
+  <div id="bgCrystalsLayer" aria-hidden="true"></div>
+<!-- Полосатый фон шатра (2 панели по горизонтали/вертикали до конца сайта с нарастающим затемнением) -->
+  <div id="tentBgLayer" aria-hidden="true">
+    <div class="tent-bg-tile">
+      <img src="bg-stripes.jpg" alt="" loading="lazy" />
+      <img src="bg-stripes.jpg" alt="" loading="lazy" />
+    </div>
+    <div class="tent-bg-tile">
+      <img src="bg-stripes.jpg" alt="" loading="lazy" />
+      <img src="bg-stripes.jpg" alt="" loading="lazy" />
+    </div>
   </div>
 
   <!-- Холст фейерверков и золотых искр -->
@@ -1234,12 +1802,12 @@
   <!-- Фиксированная шапка с прогрессом -->
   <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-[#120305]/90 border-b border-[#d4af37]/35">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="#hero" class="flex items-center gap-2" aria-label="На главную">
-        <img src="logo-award.png" alt="Логотип премии" class="h-8 sm:h-9 w-auto object-contain" onerror="this.style.display='none';" />
+      <a href="#hero" class="flex items-center gap-2 h-11 sm:h-12 max-w-[58vw] overflow-hidden" aria-label="На главную">
+        <img src="logo-award.png" alt="Логотип премии" class="max-h-full w-auto object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]" onerror="this.style.display='none';" />
       </a>
 
       <div class="flex items-center gap-2.5 sm:gap-4">
-        <span id="progressCounter" class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-[#3a070d] border border-[#d4af37]/65 text-[#fff1b8]">
+        <span id="progressCounter" class="px-3 py-1 rounded-full text-sm sm:text-base font-semibold bg-[#3a070d] border border-[#d4af37]/65 text-[#fff1b8]">
           🎁 Выбрано: 0 / 10
         </span>
 
@@ -1247,18 +1815,16 @@
           🔊
         </button>
 
-        <button id="topSubmitBtn" type="button" class="text-xs px-3.5 py-1.5 rounded-full border border-[#d4af37]/70 bg-[#6e080d]/85 hover:bg-[#8b0000] text-[#fff1b8] font-semibold transition">
+        <button id="topSubmitBtn" type="button" class="text-sm px-4 py-1.5 rounded-full border border-[#d4af37]/70 bg-[#6e080d]/85 hover:bg-[#8b0000] text-[#fff1b8] font-semibold transition">
           К отправке
         </button>
       </div>
     </div>
-
   </header>
 
   <main class="relative z-10 pt-16">
     <!-- HERO / ШАТЁР -->
     <section id="hero" class="relative min-h-screen flex flex-col items-center justify-start px-4 pb-14 text-center overflow-hidden">
-      <!-- Полноразмерный фон с кубком без рамок и ограничений по размеру -->
       <div class="absolute inset-x-0 top-0 z-0 pointer-events-none select-none overflow-hidden">
         <img
           src="bg-award.png"
@@ -1266,19 +1832,17 @@
           class="w-full h-auto min-h-[82vh] object-cover object-top block"
           onerror="this.parentElement.style.display='none';"
         />
-        <!-- Лёгкая общая виньетка сверху -->
         <div
           aria-hidden="true"
           class="absolute inset-0"
           style="background: radial-gradient(circle at 50% 32%, rgba(12, 3, 5, 0.04) 0%, rgba(7, 2, 3, 0.42) 100%);"
         ></div>
-        <!-- Плавное боковое и нижнее затемнение в цвет фона без жёстких границ -->
         <div
           aria-hidden="true"
           class="absolute inset-0"
           style="background:
             linear-gradient(to right, rgba(8, 2, 3, 0.72) 0%, rgba(8, 2, 3, 0) 16%, rgba(8, 2, 3, 0) 84%, rgba(8, 2, 3, 0.72) 100%),
-            linear-gradient(to bottom, rgba(8, 2, 3, 0) 0%, rgba(8, 2, 3, 0) 42%, rgba(9, 2, 4, 0.45) 64%, rgba(8, 2, 3, 0.92) 86%, rgba(8, 2, 3, 1) 100%);"
+            linear-gradient(to bottom, rgba(8, 2, 3, 0) 0%, rgba(8, 2, 3, 0) 36%, rgba(8, 2, 3, 0.52) 60%, rgba(6, 1, 2, 0.96) 82%, rgba(6, 1, 2, 1) 94%, rgba(6, 1, 2, 1) 100%);"
         ></div>
       </div>
 
@@ -1289,18 +1853,9 @@
       </div>
 
       <div class="w-full max-w-[1440px] lg:w-[74%] mx-auto relative z-10 flex flex-col items-center">
-        <!-- Свободная зона над заголовком, чтобы кубок на фоне был хорошо виден -->
-        <div class="w-full h-[38vh] sm:h-[46vh] flex items-end justify-center pb-6">
-          <a href="#ticket-panel" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#d4af37]/55 bg-[#1b0407]/80 backdrop-blur-sm text-xs uppercase tracking-[0.2em] text-[#f5d77a] hover:border-[#f5d77a] transition shadow-lg">
-            <span>Листай вниз к билету и видео</span>
-            <span>↓</span>
-          </a>
-        </div>
+        <div class="w-full h-[38vh] sm:h-[46vh]"></div>
 
-        <!-- Билет и заголовок поверх плавного затемнения (опущены ниже ~на 4 см) -->
         <div id="ticket-panel" class="w-full max-w-none mx-auto scroll-mt-24 mt-44 sm:mt-56">
-
-
           <p class="text-lg sm:text-2xl text-[#f3e3c3]/90 max-w-3xl mx-auto leading-relaxed mb-12">
             Добро пожаловать на церемонию! Выбери победителей в 10 шакнутых номинациях и отправь голос — всё запишется автоматически. 🏆
           </p>
@@ -1312,10 +1867,10 @@
             </div>
 
             <div class="ticket-video-frame mb-5">
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/Uwk-0V175_s?si=1tzQxpqrHE6ZbbVG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe id="ticketYoutubePlayer" width="560" height="315" src="https://www.youtube.com/embed/Uwk-0V175_s?si=1tzQxpqrHE6ZbbVG&enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
 
-            <label class="flex items-start gap-3 cursor-pointer select-none mb-6 group">
+            <label class="flex items-start gap-3 cursor-pointer select-none mb-6 group px-4 py-3 rounded-2xl bg-[#120305]/82 backdrop-blur-[2px] border border-[#d4af37]/35">
               <input id="readyCheckbox" type="checkbox" class="mt-1 w-6 h-6 accent-[#d4af37] rounded cursor-pointer shrink-0" />
               <span class="text-base sm:text-lg font-medium text-[#fff1b8] group-hover:text-white transition">
                 Я посмотрел видео и готов голосовать
@@ -1333,37 +1888,37 @@
             </div>
           </div>
 
-          <!-- ПОБЕДИТЕЛИ ПРОШЛЫХ ЛЕТ (ГОРИЗОНТАЛЬНЫЙ СВАЙП) -->
+          <!-- ПОБЕДИТЕЛИ ПРОШЛЫХ ЛЕТ -->
           <div id="past-winners" class="deco-frame reveal-item rounded-3xl p-5 sm:p-7 mt-10 mb-8 text-left scroll-mt-24">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <p class="text-[11px] uppercase tracking-[0.22em] text-[#d4af37]">✦ Зал славы • шако-премия ✦</p>
                 <h2 class="font-display text-4xl sm:text-6xl font-bold gold-text">Победители прошлых лет</h2>
               </div>
-              <span aria-disabled="true" class="year-pill is-active px-4 py-1.5 rounded-full text-xs font-extrabold tracking-widest border border-[#d4af37]/70 select-none pointer-events-none">
+              <span aria-disabled="true" class="year-pill is-active select-none pointer-events-none">
                 2025
               </span>
             </div>
             <div class="winners-carousel-wrap">
               <button type="button" id="winnersPrevBtn" class="winners-arrow-btn" aria-label="Пролистать победителей влево">←</button>
-              <div id="winnersTrack" class="winners-track"></div>
+              <div class="winners-viewport"><div id="winnersTrack" class="winners-track"></div></div>
               <button type="button" id="winnersNextBtn" class="winners-arrow-btn" aria-label="Пролистать победителей вправо">→</button>
             </div>
           </div>
 
-          <!-- ПОБЕДИТЕЛИ 2026 (ЗАКРЫТЫ ЖЁЛТЫМИ ЛЕНТАМИ И БАНТОМ) -->
+          <!-- ПОБЕДИТЕЛИ 2026 -->
           <div id="winners-2026" class="deco-frame winners-2026-zone reveal-item rounded-3xl p-5 sm:p-7 mb-8 text-left">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <p class="text-[11px] uppercase tracking-[0.22em] text-[#d4af37]">✦ Засекреченный зал • шако-премия ✦</p>
                 <h2 class="font-display text-4xl sm:text-6xl font-bold gold-text">Победители 2026</h2>
               </div>
-              <span aria-disabled="true" class="year-pill is-active px-4 py-1.5 rounded-full text-xs font-extrabold tracking-widest border border-[#d4af37]/70 select-none pointer-events-none">
+              <span aria-disabled="true" class="year-pill is-active select-none pointer-events-none">
                 2026
               </span>
             </div>
 
-            <div class="relative rounded-2xl overflow-visible min-h-[300px] flex items-center justify-center">
+            <div class="relative rounded-2xl overflow-hidden min-h-[300px] flex items-center justify-center">
               <div class="winners-2026-blurred rounded-2xl overflow-hidden grid grid-cols-2 sm:grid-cols-4 gap-3.5 w-full p-2" aria-hidden="true">
                 <div class="winner-slide">
                   <div class="w-24 h-24 mx-auto rounded-full bg-[#4a0910] border border-[#d4af37]/50 mb-4"></div>
@@ -1386,59 +1941,71 @@
                   <div class="font-display text-base font-bold gold-text mt-1">???</div>
                 </div>
               </div>
+            </div>
 
-              <div class="winners-2026-ribbons" role="button" tabindex="0" onclick="showToast('🎀 Победителей узнаешь 30 декабря, хи-хи');" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showToast('🎀 Победителей узнаешь 30 декабря, хи-хи');}">
-                <div class="winners-2026-backdrop"></div>
-                <div class="gift-cross-ribbon h-band"></div>
-                <div class="gift-cross-ribbon v-band"></div>
-                <div class="yellow-bow-center">
-                  <svg class="yellow-bow-svg" viewBox="0 0 120 86" aria-hidden="true">
-                    <path d="M54 44 C32 14, 8 18, 12 42 C15 58, 38 56, 54 48 Z" fill="url(#yellowBowGrad)" stroke="#fef9c3" stroke-width="2.5"/>
-                    <path d="M66 44 C88 14, 112 18, 108 42 C105 58, 82 56, 66 48 Z" fill="url(#yellowBowGrad)" stroke="#fef9c3" stroke-width="2.5"/>
-                    <path d="M52 52 L34 82 L46 80 L60 56 Z" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
-                    <path d="M68 52 L86 82 L74 80 L60 56 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
-                    <rect x="49" y="34" width="22" height="24" rx="7" fill="#fef08a" stroke="#a16207" stroke-width="2.5"/>
-                    <defs>
-                      <linearGradient id="yellowBowGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#fef9c3"/>
-                        <stop offset="50%" stop-color="#eab308"/>
-                        <stop offset="100%" stop-color="#a16207"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <div class="winners-2026-plaque">
-                    <p class="font-display text-2xl sm:text-3xl font-bold gold-text leading-tight mb-1">
-                      Чакнутая премия 2026
-                    </p>
-                    <p class="font-display text-sm sm:text-base font-bold text-[#fff3c4]">
-                      Победителей узнаешь 30 декабря, хи-хи
-                    </p>
-                    <div id="winners2026Countdown" class="winners-2026-countdown" aria-live="polite">
-                      <div class="winners-2026-cd-cell">
-                        <div id="cd2026Days" class="winners-2026-cd-num">00</div>
-                        <div class="winners-2026-cd-lbl">дней</div>
-                      </div>
-                      <div class="winners-2026-cd-cell">
-                        <div id="cd2026Hours" class="winners-2026-cd-num">00</div>
-                        <div class="winners-2026-cd-lbl">часов</div>
-                      </div>
-                      <div class="winners-2026-cd-cell">
-                        <div id="cd2026Mins" class="winners-2026-cd-num">00</div>
-                        <div class="winners-2026-cd-lbl">минут</div>
-                      </div>
-                      <div class="winners-2026-cd-cell">
-                        <div id="cd2026Secs" class="winners-2026-cd-num">00</div>
-                        <div class="winners-2026-cd-lbl">секунд</div>
-                      </div>
+            <div class="winners-2026-ribbons" role="button" tabindex="0" onclick="showToast('🎀 Победителей узнаешь 30 декабря, хи-хи');" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showToast('🎀 Победителей узнаешь 30 декабря, хи-хи');}">
+              <div class="winners-2026-backdrop"></div>
+              <div class="gift-cross-ribbon h-band" aria-hidden="true">
+                <span class="ribbon-seg"></span>
+                <span class="ribbon-seg"></span>
+                <span class="ribbon-seg"></span>
+              </div>
+              <div class="gift-cross-ribbon v-band" aria-hidden="true">
+                <span class="ribbon-seg"></span>
+                <span class="ribbon-seg"></span>
+                <span class="ribbon-seg"></span>
+              </div>
+              <div class="yellow-bow-center">
+                <div class="winners-2026-plaque">
+                  <p class="font-display text-2xl sm:text-3xl font-bold gold-text leading-tight mb-1">
+                    Чакнутая премия 2026
+                  </p>
+                  <p class="font-display text-sm sm:text-base font-bold text-[#fff3c4]">
+                    Победителей узнаешь 30 декабря, хи-хи
+                  </p>
+                  <div id="winners2026Countdown" class="winners-2026-countdown" aria-live="polite">
+                    <div class="winners-2026-cd-cell">
+                      <div id="cd2026Days" class="winners-2026-cd-num">00</div>
+                      <div class="winners-2026-cd-lbl">дней</div>
+                    </div>
+                    <div class="winners-2026-cd-cell">
+                      <div id="cd2026Hours" class="winners-2026-cd-num">00</div>
+                      <div class="winners-2026-cd-lbl">часов</div>
+                    </div>
+                    <div class="winners-2026-cd-cell">
+                      <div id="cd2026Mins" class="winners-2026-cd-num">00</div>
+                      <div class="winners-2026-cd-lbl">минут</div>
+                    </div>
+                    <div class="winners-2026-cd-cell">
+                      <div id="cd2026Secs" class="winners-2026-cd-num">00</div>
+                      <div class="winners-2026-cd-lbl">секунд</div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+
+            <button
+              id="peekingJesterSosBtn"
+              type="button"
+              class="peeking-jester-sos-btn"
+              aria-label="Шут SOS — нажми для звука"
+              title="Нажми на шута"
+            >
+              <img
+                src="sos.png"
+                alt="Выглядывающий шут SOS"
+                class="w-full h-full object-contain pointer-events-none"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <svg class="hidden w-full h-full pointer-events-none" viewBox="0 0 64 64" aria-hidden="true">
+                <use href="#svg-jester-hat"></use>
+              </svg>
+            </button>
           </div>
 
           <div class="reveal-item mt-9 flex flex-wrap justify-center gap-2 max-w-2xl mx-auto">
-            <span class="w-full text-[11px] uppercase tracking-[0.2em] text-[#d4af37]/70 mb-1">Быстрый переход</span>
+            <span class="w-full text-xs uppercase tracking-[0.2em] text-[#f5d77a]/85 mb-1.5 font-semibold">Быстрый переход</span>
             <div id="quickNav" class="flex flex-wrap justify-center gap-1.5"></div>
           </div>
         </div>
@@ -1447,12 +2014,12 @@
 
     <div class="gold-divider max-w-5xl mx-auto my-2"></div>
 
-    <!-- ШАКНУТЫЕ НОМИНАЦИИ (ПЕРЕВЯЗАНЫ ПРАЗДНИЧНЫМИ НОВОГОДНИМИ ЛЕНТОЧКАМИ) -->
+    <!-- ШАКНУТЫЕ НОМИНАЦИИ -->
     <section id="nominations" class="lockable-zone is-locked w-full max-w-[1440px] lg:w-[74%] mx-auto px-4 pt-20 pb-12">
       <div id="nominationsRibbonOverlay" class="ribbon-overlay" role="button" tabindex="0" aria-label="Шакнутые номинации перевязаны праздничными ленточками">
         <div class="gift-ribbon red r-pos-1 dir-left"></div>
         <div class="gift-ribbon green r-pos-2 dir-right"></div>
-        <div class="gift-ribbon yellow r-pos-3 dir-left"></div>
+        <div class="gift-ribbon blue r-pos-3 dir-left"></div>
         <div class="gift-ribbon red r-pos-4 dir-right"></div>
         <div class="gift-ribbon green r-pos-5 dir-left"></div>
         <div class="gift-ribbon yellow r-pos-6 dir-right"></div>
@@ -1462,7 +2029,7 @@
           <span class="font-cinzel text-xs sm:text-sm uppercase tracking-[0.18em] text-[#f5d77a] font-bold">
             Шакнутые номинации запакованы
           </span>
-          <span class="text-xs text-[#f3e3c3]/85 max-w-xs">
+          <span class="text-sm text-[#f3e3c3]/90 max-w-sm">
             Отметь галочку в билете жюри и нажми «Начать голосование», чтобы развязать ленточки
           </span>
         </div>
@@ -1484,7 +2051,7 @@
           <span class="font-cinzel text-xs sm:text-sm uppercase tracking-[0.18em] text-[#f5d77a] font-bold">
             Подарочный конверт закрыт
           </span>
-          <span class="text-xs text-[#f3e3c3]/85 max-w-xs">
+          <span class="text-sm text-[#f3e3c3]/90 max-w-sm">
             Сначала разблокируй шакнутые номинации через билет жюри
           </span>
         </div>
@@ -1497,7 +2064,7 @@
         <h2 class="font-display text-2xl sm:text-4xl font-bold gold-text mb-3">
           Как ты думаешь, какие шакнутые номинации выиграешь ты? 🤔
         </h2>
-        <p class="text-sm sm:text-base text-[#e8d5ae]/85 mb-6">
+        <p class="text-base sm:text-lg text-[#e8d5ae]/90 mb-6">
           Необязательно — можно отметить любые шакнутые номинации или добавить короткую заметку от себя.
         </p>
 
@@ -1521,16 +2088,14 @@
           <button id="finishVotingBtn" type="button" disabled class="btn-gold px-10 py-4 rounded-2xl text-base sm:text-lg uppercase flex items-center justify-center gap-3">
             <span>🎆 Отправить голос</span>
           </button>
-
         </div>
       </div>
     </section>
 
-    <footer class="relative reveal-item border-t border-[#d4af37]/20 bg-[#0d0204]/90 py-8 px-4 text-center text-xs text-[#d4af37]/70 overflow-visible">
+    <footer class="relative reveal-item border-t border-[#d4af37]/20 bg-[#0d0204]/90 py-9 px-4 text-center text-sm text-[#d4af37]/80 overflow-visible">
       <p class="font-cinzel tracking-[0.18em] uppercase mb-1">«Чакнутая премия 2026» • шако-премия</p>
       <p class="text-[#e8d5ae]/55">Сделано для своих. Все совпадения легендарны. 🏆</p>
       <p class="text-[#f5d77a]/85 mt-2">С любовью от Пихто ❤️</p>
-      <!-- Выглядывающий шут, закреплённый внизу страницы у правого края -->
       <div id="peekingJesterBubble" class="peeking-jester-bubble" aria-hidden="true">🃏 Хи-хи!</div>
       <button
         id="peekingJesterBtn"
@@ -1582,6 +2147,12 @@
       </div>
     </div>
   </div>
+
+  <!-- Фиксированная кнопка «Наверх» -->
+  <button id="scrollToTopFab" type="button" class="scroll-top-fab" aria-label="Прокрутить наверх" title="Наверх">
+    <span>↑</span>
+    <span>Наверх</span>
+  </button>
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full border border-[#f5d77a]/80 bg-[#2a060a]/95 text-[#fff1b8] text-xs sm:text-sm font-semibold shadow-xl pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
@@ -1709,6 +2280,40 @@
       saveSessionState();
     }
 
+    // === ПЛЕЙЛИСТ МУЗЫКИ (mus1..mus5) — СЛУЧАЙНЫЙ ЦИКЛ БЕЗ ПОВТОРОВ ДО КОНЦА ПАЧКИ ===
+    const MUSIC_PLAYLIST = [
+      'audio/mus1.m4a',
+      'audio/mus2.m4a',
+      'audio/mus3.m4a',
+      'audio/mus4.m4a',
+      'audio/mus5.m4a'
+    ];
+    const MUSIC_VOLUME = 0.15;
+    let musicQueue = [];
+    let currentTrackSrc = '';
+    let musicListenersBound = false;
+
+    function shuffleTracks(tracks, avoidFirst = '') {
+      const arr = tracks.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      if (avoidFirst && arr.length > 1 && arr[0] === avoidFirst) {
+        const swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+        [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+      }
+      return arr;
+    }
+
+    function refillMusicQueue() {
+      musicQueue = shuffleTracks(MUSIC_PLAYLIST, currentTrackSrc);
+    }
+
+    function hasConfiguredMusicTracks() {
+      return Array.isArray(MUSIC_PLAYLIST) && MUSIC_PLAYLIST.length > 0;
+    }
+
     function stopFallbackMusic() {
       if (fallbackInterval) {
         clearInterval(fallbackInterval);
@@ -1716,14 +2321,138 @@
       }
     }
 
-    function startMusicPlayback() {
-      if (isMusicMuted) return;
-      if (bgMusic && bgMusic.getAttribute('src')) {
-        bgMusic.muted = false;
-        bgMusic.volume = 0.2;
-        if (bgMusic.readyState === 0) {
-          bgMusic.load();
+    function bindPlaylistEvents() {
+      if (!bgMusic || musicListenersBound) return;
+      musicListenersBound = true;
+      bgMusic.addEventListener('ended', () => {
+        if (isMusicMuted) return;
+        playNextTrackInQueue();
+      });
+      bgMusic.addEventListener('error', () => {
+        if (isMusicMuted || !curtainOpened) return;
+        if (musicQueue.length > 0) {
+          playNextTrackInQueue();
+        } else {
+          startFallbackMusic();
         }
+      });
+    }
+
+    function playNextTrackInQueue() {
+      if (isMusicMuted || !bgMusic || !hasConfiguredMusicTracks()) return;
+      if (musicQueue.length === 0) {
+        refillMusicQueue();
+      }
+      const nextSrc = musicQueue.shift();
+      currentTrackSrc = nextSrc;
+      bgMusic.loop = false;
+      bgMusic.muted = false;
+      bgMusic.volume = MUSIC_VOLUME;
+      bgMusic.src = nextSrc;
+      bgMusic.load();
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+          stopFallbackMusic();
+        }).catch(() => {});
+      }
+    }
+
+    let isVideoPlaying = false;
+    let musicPausedByVideo = false;
+    let ytPlayerReady = false;
+
+    function pauseMusicForVideo() {
+      isVideoPlaying = true;
+      if (bgMusic && !bgMusic.paused) {
+        musicPausedByVideo = true;
+        bgMusic.pause();
+      } else if (fallbackInterval) {
+        musicPausedByVideo = true;
+        stopFallbackMusic();
+      }
+    }
+
+    function resumeMusicAfterVideo() {
+      isVideoPlaying = false;
+      if (!musicPausedByVideo) return;
+      musicPausedByVideo = false;
+      if (isMusicMuted || !curtainOpened) return;
+      startMusicPlayback();
+    }
+
+    function initYouTubeMusicSync() {
+      const iframe = document.getElementById('ticketYoutubePlayer');
+      if (!iframe) return;
+
+      window.addEventListener('message', (event) => {
+        if (event.origin !== 'https://www.youtube.com' && event.origin !== 'https://www.youtube-nocookie.com') return;
+        let data = event.data;
+        if (typeof data === 'string') {
+          try { data = JSON.parse(data); } catch { return; }
+        }
+        if (!data || typeof data !== 'object') return;
+        const info = data.info || data;
+        const playerState = typeof info.playerState === 'number' ? info.playerState : null;
+        if (playerState === 1 || playerState === 3) {
+          pauseMusicForVideo();
+        } else if (playerState === 0 || playerState === 2) {
+          resumeMusicAfterVideo();
+        }
+      });
+
+      const attachYTPlayer = () => {
+        if (!window.YT || !window.YT.Player || ytPlayerReady) return;
+        ytPlayerReady = true;
+        new window.YT.Player('ticketYoutubePlayer', {
+          events: {
+            onReady: (e) => {
+              try {
+                if (e.target && typeof e.target.getPlayerState === 'function') {
+                  const st = e.target.getPlayerState();
+                  if (st === 1 || st === 3) pauseMusicForVideo();
+                }
+              } catch {}
+            },
+            onStateChange: (e) => {
+              if (e.data === window.YT.PlayerState.PLAYING || e.data === window.YT.PlayerState.BUFFERING) {
+                pauseMusicForVideo();
+              } else if (e.data === window.YT.PlayerState.PAUSED || e.data === window.YT.PlayerState.ENDED) {
+                resumeMusicAfterVideo();
+              }
+            }
+          }
+        });
+      };
+
+      if (window.YT && window.YT.Player) {
+        attachYTPlayer();
+      } else {
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === 'function') prevReady();
+          attachYTPlayer();
+        };
+        if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+          const tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(tag);
+        }
+      }
+    }
+
+    function startMusicPlayback() {
+      if (isMusicMuted || isVideoPlaying) return;
+      if (bgMusic && hasConfiguredMusicTracks()) {
+        bindPlaylistEvents();
+        if (!currentTrackSrc) {
+          refillMusicQueue();
+          playNextTrackInQueue();
+          return;
+        }
+        bgMusic.loop = false;
+        bgMusic.muted = false;
+        bgMusic.volume = MUSIC_VOLUME;
         const playPromise = bgMusic.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise.then(() => {
@@ -1825,6 +2554,7 @@
           card.classList.add('selected');
           const statusEl = card.querySelector('.nominee-status');
           if (statusEl) statusEl.textContent = 'Выбрано ★';
+          syncGridSelectionDim(nomId);
         }
       });
 
@@ -1855,7 +2585,7 @@
     const predictionChips = document.getElementById('predictionChips');
     const bonusNoteInput = document.getElementById('bonusNoteInput');
     const progressCounter = document.getElementById('progressCounter');
-        const readyCheckbox = document.getElementById('readyCheckbox');
+    const readyCheckbox = document.getElementById('readyCheckbox');
     const startVotingBtn = document.getElementById('startVotingBtn');
     const finishVotingBtn = document.getElementById('finishVotingBtn');
     const topSubmitBtn = document.getElementById('topSubmitBtn');
@@ -1870,7 +2600,6 @@
     const closeModalActionBtn = document.getElementById('closeModalActionBtn');
     const copyBallotBtn = document.getElementById('copyBallotBtn');
     const toast = document.getElementById('toast');
-
 
     // === СИНТЕЗАТОР ЗВУКОВ (WEB AUDIO API) ===
     function ensureAudioContext() {
@@ -1887,7 +2616,7 @@
       const ctx = ensureAudioContext();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const notes = [523.25, 659.25, 783.99]; // добрый мажорный аккорд C5 - E5 - G5
+      const notes = [523.25, 659.25, 783.99];
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1918,7 +2647,6 @@
         const delay = b * 0.24;
         const startTime = ctx.currentTime + delay;
 
-        // Свист ракеты
         const whistle = ctx.createOscillator();
         const whistleGain = ctx.createGain();
         whistle.type = 'triangle';
@@ -1932,7 +2660,6 @@
         whistle.start(startTime);
         whistle.stop(startTime + 0.17);
 
-        // Хлопок и треск салюта
         const boomTime = startTime + 0.14;
         const noise = ctx.createBufferSource();
         noise.buffer = noiseBuffer;
@@ -1995,6 +2722,27 @@
       });
     }
 
+    function playCancelSound() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [587.33, 440, 329.63];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const t = now + idx * 0.05;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.055, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.21);
+      });
+    }
+
     function playRibbonCutSound() {
       playRibbonSnipSound(true);
     }
@@ -2020,7 +2768,7 @@
       });
     }
 
-    // === ЗАНАВЕС И МУЗЫКА-ЗАГЛУШКА ===
+    // === ЗАНАВЕС И МУЗЫКА ===
     const entryCurtain = document.getElementById('entryCurtain');
     const openCurtainBtn = document.getElementById('openCurtainBtn');
     const bgMusic = document.getElementById('bgMusic');
@@ -2053,7 +2801,7 @@
       if (isMusicMuted) {
         stopFallbackMusic();
         showToast('🔇 Музыка выключена');
-      } else if (curtainOpened && (!bgMusic || !bgMusic.getAttribute('src'))) {
+      } else if (curtainOpened && (!bgMusic || !hasConfiguredMusicTracks())) {
         startFallbackMusic();
         showToast('🔊 Музыка включена');
       } else {
@@ -2115,7 +2863,7 @@
 
     const ribbonPalette = {
       top: ['#ff5c70', '#f5d77a', '#fff3c4'],
-      mid: ['#fef08a', '#f59e0b', '#fffbeb'],
+      mid: ['#60a5fa', '#2563eb', '#dbeafe'],
       bot: ['#6ee7b7', '#10b981', '#f5d77a']
     };
 
@@ -2157,7 +2905,6 @@
         }
       });
     });
-
 
     entryCurtain?.addEventListener('click', handleOpenCurtain);
     openCurtainBtn?.addEventListener('click', (e) => {
@@ -2218,7 +2965,6 @@
       playRibbonUntieSound();
       launchFireworksSalute(4);
       showToast('🎀 Ленточки развязаны! Голосование открыто!');
-  
     }
 
     document.getElementById('nominationsRibbonOverlay')?.addEventListener('click', shakeLockedZones);
@@ -2250,16 +2996,16 @@
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-5 mb-6 border-b border-[#d4af37]/25">
             <div>
               <div class="flex items-center gap-2.5 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#59070d] border border-[#d4af37]/60 text-[#f5d77a]">
+                <span class="px-3 py-1 rounded-full text-sm font-bold bg-[#59070d] border border-[#d4af37]/60 text-[#f5d77a]">
                   Шакнутая номинация ${nom.id} из 10
                 </span>
                 <span class="text-2xl">${nom.emoji}</span>
               </div>
               <h2 class="font-display text-4xl sm:text-6xl font-bold gold-text">${escapeHtml(nom.title)}</h2>
             </div>
-            <p class="text-xs sm:text-sm text-[#e8d5ae]/80 max-w-xl md:mr-auto md:pl-2 text-left leading-relaxed">${escapeHtml(nom.description)}</p>
+            <p class="text-sm sm:text-base text-[#e8d5ae]/85 max-w-xl md:mr-auto md:pl-2 text-left leading-relaxed">${escapeHtml(nom.description)}</p>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6" id="grid-nom-${nom.id}"></div>
+          <div class="nominee-grid-3d grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6" id="grid-nom-${nom.id}"></div>
         `;
 
         const grid = section.querySelector(`#grid-nom-${nom.id}`);
@@ -2275,20 +3021,41 @@
             <span class="selected-badge absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#f5d77a] text-[#1a0405] shadow">
               ✓ Выбор
             </span>
-            <div class="nominee-avatar-wrap w-[139px] h-[139px] sm:w-[161px] sm:h-[161px] rounded-full flex items-center justify-center mb-4 border-[3px] border-[#d4af37]/85 shadow-inner relative" style="background: radial-gradient(circle at 30% 30%, ${person.accent}, #180305);">
+            <div class="nominee-avatar-wrap w-[139px] h-[139px] sm:w-[161px] sm:h-[161px] rounded-full flex items-center justify-center mt-4 mb-6 border-[3px] border-[#d4af37]/85 shadow-inner relative" style="background: radial-gradient(circle at 30% 30%, ${person.accent}, #180305);">
               <svg class="nominee-crown" viewBox="0 0 64 48" aria-hidden="true"><use href="#svg-royal-crown"></use></svg>
               <div class="nominee-avatar-clip">
                 <img src="${person.avatar}" alt="${escapeHtml(person.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                 <span class="hidden w-full h-full items-center justify-center font-cinzel font-black text-2xl sm:text-3xl text-[#fff1b8]">${person.initials}</span>
               </div>
             </div>
-            <span class="font-bold text-lg sm:text-2xl text-[#fff3d1] leading-tight">${escapeHtml(person.name)}</span>
-            <span class="nominee-status text-xs sm:text-sm text-[#d4af37]/80 mt-1.5">Голосовать</span>
+            <span class="font-bold text-xl sm:text-2xl text-[#fff3d1] leading-tight">${escapeHtml(person.name)}</span>
+            <span class="nominee-status text-sm sm:text-base text-[#f5d77a]/90 mt-1.5 font-medium">Голосовать</span>
           `;
 
           card.addEventListener('click', () => selectNominee(nom.id, person.name, card));
-          const idx = Array.from(grid.children).length;
-          card.style.transitionDelay = `${idx * 45}ms`;
+          card.addEventListener('pointerenter', () => {
+            if (!state.isVotingUnlocked) return;
+            card.classList.add('is-tilting');
+          });
+          card.addEventListener('pointermove', (e) => {
+            if (!state.isVotingUnlocked) return;
+            const rect = card.getBoundingClientRect();
+            const px = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
+            const py = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
+            card.classList.add('is-tilting');
+            card.style.setProperty('--tilt-y', `${(px * 13).toFixed(1)}deg`);
+            card.style.setProperty('--tilt-x', `${(-py * 13).toFixed(1)}deg`);
+            card.style.setProperty('--glare-x', `${((px + 0.5) * 100).toFixed(1)}%`);
+            card.style.setProperty('--glare-y', `${((py + 0.5) * 100).toFixed(1)}%`);
+          });
+          card.addEventListener('pointerleave', () => {
+            card.classList.remove('is-tilting');
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+            card.style.setProperty('--glare-x', '50%');
+            card.style.setProperty('--glare-y', '25%');
+          });
+          card.style.transitionDelay = '0ms';
           grid.appendChild(card);
         });
 
@@ -2320,26 +3087,55 @@
     }
 
     // === ВЫБОР КАНДИДАТА ===
+    function syncGridSelectionDim(nomId) {
+      const grid = document.getElementById(`grid-nom-${nomId}`);
+      if (!grid) return;
+      grid.classList.toggle('has-selection', Boolean(state.votes[nomId]));
+    }
+
     function selectNominee(nomId, nomineeName, clickedCard) {
       if (!state.isVotingUnlocked) return shakeLockedZones();
-      state.votes[nomId] = nomineeName;
-
       const grid = document.getElementById(`grid-nom-${nomId}`);
+
+      if (state.votes[nomId] === nomineeName) {
+        delete state.votes[nomId];
+        clickedCard.classList.remove('selected', 'just-selected');
+        const statusEl = clickedCard.querySelector('.nominee-status');
+        if (statusEl) statusEl.textContent = 'Голосовать';
+        syncGridSelectionDim(nomId);
+        updateProgress();
+        saveSessionState();
+        playCancelSound();
+        showToast(`Голос в номинации №${nomId} отменён`);
+        return;
+      }
+
+      const prevVotesCount = Object.keys(state.votes).length;
+      state.votes[nomId] = nomineeName;
+      const nextVotesCount = Object.keys(state.votes).length;
+
       grid.querySelectorAll('.nominee-card').forEach((card) => {
-        card.classList.remove('selected');
+        card.classList.remove('selected', 'just-selected');
         const statusEl = card.querySelector('.nominee-status');
         if (statusEl) statusEl.textContent = 'Голосовать';
       });
 
       clickedCard.classList.add('selected');
+      clickedCard.classList.remove('just-selected');
+      void clickedCard.offsetWidth;
+      clickedCard.classList.add('just-selected');
+      setTimeout(() => clickedCard.classList.remove('just-selected'), 500);
+
       const clickedStatus = clickedCard.querySelector('.nominee-status');
       if (clickedStatus) clickedStatus.textContent = 'Выбрано ★';
 
+      syncGridSelectionDim(nomId);
       updateProgress();
       validationHint.classList.add('hidden');
       playSelectSound();
       saveSessionState();
       showToast(`Шакнутая номинация №${nomId}: ${nomineeName}`);
+      checkJesterMilestoneTrigger(prevVotesCount, nextVotesCount);
       spawnSparkBurst(clickedCard);
     }
 
@@ -2388,13 +3184,13 @@
       return { demo: false };
     }
 
-    function openThankYouModal({ demo = false } = {}) {
+    function openThankYouModal() {
       const preds = Array.from(state.predictions);
       state.bonusNote = bonusNoteInput.value.trim();
 
       modalSubtitle.textContent = 'Бюллетень принят';
       modalTitle.textContent = 'Спасибо, ваш голос учтён! 🏆';
-      modalFooterNote.textContent = '✓ Ответ записан — вкладку можно закрывать.';
+      modalFooterNote.textContent = '🃏 «Спасибо за голоса! Всё будет подсчитано честно, по-шако-мейнерски»';
 
       const rowsHtml = nominations.map((nom) => `
         <div class="flex items-center justify-between gap-3 py-2 border-b border-[#d4af37]/15">
@@ -2404,6 +3200,10 @@
       `).join('');
 
       resultsContent.innerHTML = `
+        <div class="rounded-2xl bg-[#3a070d]/90 border border-[#f5d77a]/65 p-4 text-center">
+          <div class="text-xs uppercase tracking-[0.2em] text-[#f5d77a] font-bold mb-1">🃏 Вердикт шута</div>
+          <p class="font-display text-xl sm:text-2xl font-bold text-[#fff3c4]">«Спасибо за голоса! Всё будет подсчитано честно, по-шако-мейнерски»</p>
+        </div>
         <div class="rounded-2xl bg-[#190407]/90 border border-[#d4af37]/35 p-4">
           <div class="text-xs uppercase tracking-[0.18em] text-[#d4af37] font-bold mb-2">Ваши голоса (10 / 10)</div>
           ${rowsHtml}
@@ -2464,7 +3264,7 @@
         playFireworkSound(5);
         launchFireworksSalute(6);
         openThankYouModal({ demo: result.demo });
-        showToast('Голос принят!');
+        showToast('🃏 Спасибо за голоса! Всё будет подсчитано честно, по-шако-мейнерски');
       } catch (err) {
         console.error('Ошибка отправки голоса:', err);
         validationHint.textContent = 'Не удалось отправить голос. Попробуй ещё раз чуть позже.';
@@ -2650,17 +3450,17 @@
 
     // === ПОБЕДИТЕЛИ ПРОШЛЫХ ЛЕТ (2025) ===
     const pastWinners2025 = [
-      { nom: 'Мем года',       winner: 'Кирилл',       personIdx: 7 },
-      { nom: 'Токсик года',    winner: 'Слава',        personIdx: 6 },
-      { nom: 'Руина года',     winner: 'Кирилл',       personIdx: 7 },
-      { nom: 'Легенда года',   winner: 'Пихто и Люба', personIdx: 4, secondaryIdx: 3 },
-      { nom: 'Тильт года',     winner: 'Артик',        personIdx: 2 },
-      { nom: 'AFK года',       winner: 'Люба',         personIdx: 3 },
-      { nom: 'Кирилл года',    winner: 'Кирилл',       personIdx: 7 },
-      { nom: 'Игнорщик года',  winner: 'Пихто',        personIdx: 4 },
-      { nom: 'Кайфарик года',  winner: 'Катя',         personIdx: 1 },
-      { nom: 'Диджей года',    winner: 'Гиря',         personIdx: 5 },
-      { nom: 'Отрыжка года',   winner: 'Артем',        personIdx: 2 }
+      { nom: 'Мем года',       winner: 'Кирилл',       personIdx: 7, share: '75%' },
+      { nom: 'Токсик года',    winner: 'Слава',        personIdx: 6, share: '50%' },
+      { nom: 'Руина года',     winner: 'Кирилл',       personIdx: 7, share: '63%' },
+      { nom: 'Легенда года',   winner: 'Пихто и Люба', personIdx: 4, secondaryIdx: 3, share: '33%' },
+      { nom: 'Тильт года',     winner: 'Артик',        personIdx: 0, share: '50%' },
+      { nom: 'AFK года',       winner: 'Люба',         personIdx: 3, share: '75%' },
+      { nom: 'Кирилл года',    winner: 'Кирилл',       personIdx: 7, share: '57%' },
+      { nom: 'Игнорщик года',  winner: 'Пихто',        personIdx: 4, share: '63%' },
+      { nom: 'Кайфарик года',  winner: 'Катя',         personIdx: 1, share: '33%' },
+      { nom: 'Диджей года',    winner: 'Гиря',         personIdx: 5, share: '100%' },
+      { nom: 'Отрыжка года',   winner: 'Артем',        personIdx: 2, share: '75%' }
     ];
 
     const winnersTrack = document.getElementById('winnersTrack');
@@ -2694,11 +3494,33 @@
         `;
 
       slide.innerHTML = `
-        <div class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] font-bold mb-2">2025</div>
+        ${entry.share ? `<div class="text-sm sm:text-base uppercase tracking-[0.18em] text-[#f5d77a] font-extrabold mb-2">${escapeHtml(entry.share)}</div>` : ''}
         ${avatarHtml}
-        <div class="text-xs sm:text-sm uppercase tracking-wider text-[#e8d5ae]/80 mb-1.5">${escapeHtml(entry.nom)}</div>
-        <div class="font-display text-2xl font-bold gold-text">${escapeHtml(entry.winner)}</div>
+        <div class="text-sm sm:text-base uppercase tracking-wider text-[#e8d5ae]/90 mb-1.5">${escapeHtml(entry.nom)}</div>
+        <div class="font-display text-3xl font-bold gold-text">${escapeHtml(entry.winner)}</div>
       `;
+
+      slide.addEventListener('pointerenter', () => {
+        slide.classList.add('is-tilting');
+      });
+      slide.addEventListener('pointermove', (e) => {
+        const rect = slide.getBoundingClientRect();
+        const px = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
+        const py = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
+        slide.classList.add('is-tilting');
+        slide.style.setProperty('--tilt-y', `${(px * 13).toFixed(1)}deg`);
+        slide.style.setProperty('--tilt-x', `${(-py * 13).toFixed(1)}deg`);
+        slide.style.setProperty('--glare-x', `${((px + 0.5) * 100).toFixed(1)}%`);
+        slide.style.setProperty('--glare-y', `${((py + 0.5) * 100).toFixed(1)}%`);
+      });
+      slide.addEventListener('pointerleave', () => {
+        slide.classList.remove('is-tilting');
+        slide.style.setProperty('--tilt-x', '0deg');
+        slide.style.setProperty('--tilt-y', '0deg');
+        slide.style.setProperty('--glare-x', '50%');
+        slide.style.setProperty('--glare-y', '25%');
+      });
+
       return slide;
     }
 
@@ -2706,8 +3528,6 @@
       if (!winnersTrack) return;
       winnersTrack.innerHTML = '';
 
-      // 3 копии набора: в левой/правой копии порядок 1..N, при скролле за пределы сегмента
-      // сдвигаем ровно на длину одного сегмента (без DOM-перестановок и без scroll-snap дёрганья)
       for (let i = 0; i < 3; i++) {
         pastWinners2025.forEach((entry) => {
           winnersTrack.appendChild(buildWinnerSlide(entry));
@@ -2720,10 +3540,37 @@
           winnersTrack.style.scrollBehavior = 'auto';
           winnersTrack.scrollLeft = winnersSegmentWidth;
           winnersTrack.style.scrollBehavior = 'smooth';
+          updateWinnersCoverflow();
         }
       });
     }
 
+    function updateWinnersCoverflow() {
+      if (!winnersTrack) return;
+      const trackRect = winnersTrack.getBoundingClientRect();
+      const centerX = trackRect.left + trackRect.width / 2;
+      const halfSpan = Math.max(220, trackRect.width * 0.56);
+      const slides = winnersTrack.querySelectorAll('.winner-slide');
+
+      slides.forEach((slide) => {
+        const rect = slide.getBoundingClientRect();
+        const slideCenter = rect.left + rect.width / 2;
+        const dist = Math.abs(centerX - slideCenter);
+        const t = Math.max(0, Math.min(1, 1 - dist / halfSpan));
+        const eased = t * t * (3 - 2 * t);
+
+        const scale = (0.87 + eased * 0.13).toFixed(3);
+        const yOffset = ((1 - eased) * 10).toFixed(1);
+        const opacity = (0.42 + eased * 0.58).toFixed(3);
+
+        slide.style.setProperty('--carousel-scale', scale);
+        slide.style.setProperty('--carousel-y', `${yOffset}px`);
+        slide.style.setProperty('--carousel-opacity', opacity);
+        slide.classList.toggle('is-center', eased > 0.78);
+      });
+    }
+
+    let winnersScrollRaf = 0;
     function handleWinnersTrackScroll() {
       if (!winnersTrack || !winnersSegmentWidth || isWrappingWinners) return;
       const x = winnersTrack.scrollLeft;
@@ -2741,19 +3588,32 @@
         winnersTrack.style.scrollBehavior = 'smooth';
         requestAnimationFrame(() => { isWrappingWinners = false; });
       }
+
+      if (!winnersScrollRaf) {
+        winnersScrollRaf = requestAnimationFrame(() => {
+          winnersScrollRaf = 0;
+          updateWinnersCoverflow();
+        });
+      }
+    }
+
+    function stepWinnersCarousel(direction) {
+      if (!winnersTrack) return;
+      const slide = winnersTrack.querySelector('.winner-slide');
+      const step = slide ? slide.getBoundingClientRect().width + 16 : 336;
+      winnersTrack.scrollTo({
+        left: winnersTrack.scrollLeft + direction * step,
+        behavior: 'smooth'
+      });
     }
 
     winnersTrack?.addEventListener('scroll', handleWinnersTrackScroll, { passive: true });
+    window.addEventListener('resize', updateWinnersCoverflow, { passive: true });
 
-    document.getElementById('winnersPrevBtn')?.addEventListener('click', () => {
-      winnersTrack?.scrollBy({ left: -334, behavior: 'smooth' });
-    });
-    document.getElementById('winnersNextBtn')?.addEventListener('click', () => {
-      winnersTrack?.scrollBy({ left: 334, behavior: 'smooth' });
-    });
+    document.getElementById('winnersPrevBtn')?.addEventListener('click', () => stepWinnersCarousel(-1));
+    document.getElementById('winnersNextBtn')?.addEventListener('click', () => stepWinnersCarousel(1));
 
-    
-    // === ЕДИНЫЙ ДЕКОР ПЛАШЕК (РУБИН/ЗОЛОТО, ШАПКИ ШУТА И КОРОНЫ НЕ НА ВСЕХ) ===
+    // === ЕДИНЫЙ ДЕКОР ПЛАШЕК ===
     function decoratePanelsWithChaoticProps() {
       const crystalTypes = [
         { id: 'svg-crystal-ruby', glow: 'rgba(220, 38, 38, 0.58)' },
@@ -2769,7 +3629,6 @@
         const layer = document.createElement('div');
         layer.className = 'panel-decor-layer';
 
-        // 2 аккуратных кристалла в единой красно-золотой гамме
         const cPositions = [
           { top: '-11px', left: (16 + ((idx * 17) % 42)) + '%', sz: 17 + (idx % 2) * 4, rot: ((idx % 2 === 0 ? 1 : -1) * (14 + (idx % 10))) + 'deg' },
           { bottom: '-11px', right: (14 + ((idx * 21) % 44)) + '%', sz: 16 + ((idx + 1) % 2) * 4, rot: ((idx % 2 === 0 ? -1 : 1) * (16 + (idx % 12))) + 'deg' }
@@ -2789,7 +3648,6 @@
           layer.appendChild(el);
         });
 
-        // На случайные (не все) номинации/плашки — шапка шута или корона на углу
         const propMode = idx % 3;
         if (propMode === 0) {
           const hat = document.createElement('div');
@@ -2815,15 +3673,15 @@
       });
     }
 
-    // === ТАЙМЕР ДО 30 ДЕКАБРЯ (ДНИ, МИНУТЫ, СЕКУНДЫ) ===
+    // === ТАЙМЕР ДО 30 ДЕКАБРЯ ===
     function getNextDec30Target() {
       const now = new Date();
       let year = now.getFullYear();
-      let target = new Date(year, 11, 30, 0, 0, 0, 0); // 30 декабря, 00:00 по локальному времени
+      let target = new Date(year, 11, 30, 0, 0, 0, 0);
       if (now.getTime() >= target.getTime()) {
         const endOfDec30 = new Date(year, 11, 30, 23, 59, 59, 999);
         if (now.getTime() <= endOfDec30.getTime()) {
-          return null; // день церемонии уже наступил
+          return null;
         }
         target = new Date(year + 1, 11, 30, 0, 0, 0, 0);
       }
@@ -2859,10 +3717,18 @@
 
     // === ИНИЦИАЛИЗАЦИЯ ===
     applySavedSessionBeforeInit();
-    // Если шатёр или ленточки уже были скрыты в localStorage, но пользователь открыл страницу заново —
-    // оставляем защиту от повторного голосования, но не скрываем входной экран при ?reset=1
+    const JESTER_MILESTONE_THRESHOLDS = [3, 6, 9];
+    const JESTER_MILESTONE_STORAGE_KEY = 'chaknutaya_2026_jester_milestones_v1';
+    const shownJesterMilestones = new Set();
+
     if (new URLSearchParams(location.search).get('reset') === '1') {
-      try { localStorage.removeItem(SESSION_STATE_KEY); } catch {}
+      try {
+        localStorage.removeItem(SESSION_STATE_KEY);
+        localStorage.removeItem(JESTER_MILESTONE_STORAGE_KEY);
+        localStorage.removeItem(VOTE_LOCK_KEY);
+        sessionStorage.removeItem('chaknutaya_music_hint_shown');
+      } catch {}
+      shownJesterMilestones.clear();
       location.replace(location.pathname);
     }
     renderPastWinners();
@@ -2885,23 +3751,123 @@
       }, 450);
     }
     initScrollReveal();
-    function layoutStaticSideEdges() {
-      const wrap = document.getElementById('sideEdgesDecor');
+    initYouTubeMusicSync();
+
+    function layoutBackgroundCrystals() {
+      const wrap = document.getElementById('bgCrystalsLayer');
       if (!wrap) return;
       const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      const step = window.innerWidth < 640 ? 680 : 920;
-      const startY = 360;
-      const clusters = [];
-      let i = 0;
-      for (let y = startY; y < docHeight - 180; y += step) {
-        const side = i % 2 === 0 ? 'left' : 'right';
-        clusters.push(`<div class="side-edge-cluster ${side}" style="top: ${y}px;"><svg class="w-full h-full"><use href="#svg-side-rock-edge"></use></svg></div>`);
-        i++;
+      const ticketEl = document.getElementById('ticket-panel');
+      let minY = Math.max(980, Math.round(window.innerHeight * 1.15));
+      if (ticketEl) {
+        const rect = ticketEl.getBoundingClientRect();
+        const ticketBottom = rect.bottom + window.scrollY;
+        minY = Math.max(minY, Math.round(ticketBottom + 48));
       }
-      wrap.innerHTML = clusters.join('');
+      const maxY = Math.max(minY + 900, docHeight - 240);
+      const span = maxY - minY;
+      const clusters = [
+        'crystal-cluster-1.png',
+        'crystal-cluster-2.png',
+        'crystal-cluster-3.png'
+      ];
+      const count = 15;
+      const items = [];
+
+      for (let i = 0; i < count; i++) {
+        const seedA = Math.sin((i + 1) * 43.17) * 10000;
+        const seedB = Math.sin((i + 1) * 91.73) * 10000;
+        const seedC = Math.sin((i + 1) * 17.29) * 10000;
+        const randA = seedA - Math.floor(seedA);
+        const randB = seedB - Math.floor(seedB);
+        const randC = seedC - Math.floor(seedC);
+
+        const src = clusters[i % clusters.length];
+        const bandFrac = (i + 0.5) / count;
+        const jitterY = (randA - 0.5) * (0.65 / count);
+        const y = Math.round(minY + Math.max(0.0, Math.min(1.0, bandFrac + jitterY)) * span);
+
+        const xChoices = [4, 10, 18, 28, 72, 82, 90, 96];
+        const xPct = xChoices[(i * 3 + Math.floor(randB * xChoices.length)) % xChoices.length] + (randC - 0.5) * 6;
+        const baseSize = 220;
+        const sizeFactor = 0.3 + randA * 1.7; // от 0.3 до 2.0
+        const size = Math.round(baseSize * sizeFactor);
+        const rot = Math.round((randB - 0.5) * 48);
+        const scale = (0.88 + randC * 0.24).toFixed(2);
+        const opacity = (0.36 + randA * 0.29).toFixed(2);
+        const glowDur = (7 + randB * 6).toFixed(2); // раз в 7–13 сек
+        const glowDelay = (randC * 8).toFixed(2);
+
+        items.push(
+          `<div class="bg-crystal-cluster" style="left:${xPct.toFixed(1)}%;top:${y}px;--sz:${size}px;--rot:${rot}deg;--sc:${scale};--op:${opacity};--glow-dur:${glowDur}s;--glow-delay:${glowDelay}s;"><img src="${src}" alt="" loading="lazy" /></div>`
+        );
+      }
+      wrap.innerHTML = items.join('');
     }
-    layoutStaticSideEdges();
-    window.addEventListener('resize', layoutStaticSideEdges);
+
+    let crystalSparkInterval = null;
+    function spawnCrystalSpark(crystalEl, wrap) {
+      if (!crystalEl || !wrap) return;
+      const spark = document.createElement('span');
+      spark.className = 'crystal-spark';
+
+      const leftPx = parseFloat(crystalEl.offsetLeft) + crystalEl.offsetWidth * (0.2 + Math.random() * 0.6);
+      const topPx = parseFloat(crystalEl.offsetTop) + crystalEl.offsetHeight * (0.2 + Math.random() * 0.6);
+      const dx = (Math.random() - 0.5) * 44;
+      const dy = -(20 + Math.random() * 34);
+      const dur = (1.5 + Math.random() * 1.0).toFixed(2);
+
+      spark.style.left = `${leftPx}px`;
+      spark.style.top = `${topPx}px`;
+      spark.style.setProperty('--dx', `${dx}px`);
+      spark.style.setProperty('--dy', `${dy}px`);
+      spark.style.setProperty('--spark-dur', `${dur}s`);
+
+      wrap.appendChild(spark);
+      spark.addEventListener('animationend', () => spark.remove());
+    }
+
+    function startCrystalSparks() {
+      if (crystalSparkInterval) return;
+      crystalSparkInterval = setInterval(() => {
+        const wrap = document.getElementById('bgCrystalsLayer');
+        if (!wrap) return;
+        const crystalEls = wrap.querySelectorAll('.bg-crystal-cluster');
+        if (!crystalEls.length) return;
+        if (Math.random() < 0.4) return;
+
+        const target = crystalEls[Math.floor(Math.random() * crystalEls.length)];
+        const burst = Math.random() < 0.35 ? 2 : 1;
+        for (let i = 0; i < burst; i++) {
+          setTimeout(() => spawnCrystalSpark(target, wrap), i * 190);
+        }
+      }, 1500);
+    }
+    function layoutTentBackground() {
+      const layer = document.getElementById('tentBgLayer');
+      if (!layer) return;
+      const bgImg = document.querySelector('#hero img[src="bg-award.png"]');
+      const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      let startTop = Math.round(window.innerHeight * 0.72);
+      if (bgImg && bgImg.offsetHeight > 0) {
+        startTop = Math.max(240, bgImg.offsetTop + bgImg.offsetHeight - 4);
+      }
+      layer.style.top = `${startTop}px`;
+      layer.style.height = `${Math.max(400, docHeight - startTop)}px`;
+    }
+
+    layoutTentBackground();
+    layoutBackgroundCrystals();
+    startCrystalSparks();
+    window.addEventListener('resize', () => {
+      layoutTentBackground();
+      layoutBackgroundCrystals();
+    });
+    window.addEventListener('load', () => {
+      layoutTentBackground();
+      layoutBackgroundCrystals();
+      setTimeout(layoutBackgroundCrystals, 250);
+    });
 
     // Интерактивный шут у правой стенки
     const peekingJesterBtn = document.getElementById('peekingJesterBtn');
@@ -2930,7 +3896,7 @@
       });
     }
 
-    peekingJesterBtn?.addEventListener('click', (e) => {
+    peekingJesterBtn?.addEventListener('click', () => {
       const rect = peekingJesterBtn.getBoundingClientRect();
       createBurst(rect.left + rect.width * 0.35, rect.top + rect.height * 0.45, 18, ['#f5d77a', '#ef4444', '#fff3c4']);
 
@@ -2938,27 +3904,204 @@
       void peekingJesterBtn.offsetWidth;
       peekingJesterBtn.classList.add('is-laughing');
 
-      if (peekingJesterBubble) {
-        const phrases = ['🃏 Хи-хи!', '🎭 Не туда жмёшь!', '🔔 Дзинь!', '✨ Ещё разок!'];
-        peekingJesterBubble.textContent = phrases[Math.floor(Math.random() * phrases.length)];
-        peekingJesterBubble.classList.add('is-visible');
-        clearTimeout(jesterBubbleTimer);
-        jesterBubbleTimer = setTimeout(() => {
-          peekingJesterBubble.classList.remove('is-visible');
-        }, 1600);
+
+
+      const peekBases = [
+        'audio/jester-peek1',
+        'audio/jester-peek2',
+        'audio/jester-peek3',
+        'audio/jester-peek4'
+      ].sort((a, b) => {
+        const na = parseInt((a.match(/(\d+)$/) || [0])[0], 10);
+        const nb = parseInt((b.match(/(\d+)$/) || [0])[0], 10);
+        return na - nb;
+      });
+      if (typeof window.__jesterPeekIdx !== 'number') window.__jesterPeekIdx = 0;
+      const baseTrack = peekBases[window.__jesterPeekIdx % peekBases.length];
+      window.__jesterPeekIdx += 1;
+
+      const exts = ['.mp3', '.m4a', '.ogg', '.wav'];
+      const tryPlayPeek = (extIdx) => {
+        if (extIdx >= exts.length) {
+          playJesterFallbackSound();
+          return;
+        }
+        const candidate = baseTrack + exts[extIdx];
+        const audioObj = jesterSound || new Audio();
+        audioObj.pause();
+        audioObj.src = candidate;
+        audioObj.currentTime = 0;
+        audioObj.volume = 0.8;
+        audioObj.load();
+        const p = audioObj.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => tryPlayPeek(extIdx + 1));
+        }
+      };
+      tryPlayPeek(0);
+    });
+
+    const peekingJesterSosBtn = document.getElementById('peekingJesterSosBtn');
+    peekingJesterSosBtn?.addEventListener('click', () => {
+      const rect = peekingJesterSosBtn.getBoundingClientRect();
+      createBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.45, 18, ['#f5d77a', '#ef4444', '#fff3c4']);
+
+      peekingJesterSosBtn.classList.remove('is-laughing');
+      void peekingJesterSosBtn.offsetWidth;
+      peekingJesterSosBtn.classList.add('is-laughing');
+
+      const exts = ['.mp3', '.m4a', '.ogg', '.wav'];
+      const tryPlaySos = (extIdx) => {
+        if (extIdx >= exts.length) {
+          playJesterFallbackSound();
+          return;
+        }
+        const candidate = 'audio/sos' + exts[extIdx];
+        const audioObj = new Audio(candidate);
+        audioObj.volume = 0.9;
+        const p = audioObj.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => tryPlaySos(extIdx + 1));
+        }
+      };
+      tryPlaySos(0);
+    });
+    const scrollToTopFab = document.getElementById('scrollToTopFab');
+    function syncScrollToTopFab() {
+      if (!scrollToTopFab) return;
+      const show = window.scrollY > 360;
+      scrollToTopFab.classList.toggle('is-visible', show);
+    }
+    scrollToTopFab?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    window.addEventListener('scroll', syncScrollToTopFab, { passive: true });
+    syncScrollToTopFab();
+
+
+    // === ШУТ-ВЕХА (3, 6, 9 ВЫБОРОВ) — ОДИН РАЗ ЗА ПОРОГ, ПРИКРЕПЛЁН К ЭКРАНУ ===
+    const jesterMilestoneActor = document.getElementById('jesterMilestoneActor');
+    const jesterMilestoneBadge = document.getElementById('jesterMilestoneBadge');
+    const jesterMilestoneAudios = {
+      3: document.getElementById('jesterAudio3'),
+      6: document.getElementById('jesterAudio6'),
+      9: document.getElementById('jesterAudio9')
+    };
+
+    try {
+      const savedMilestones = JSON.parse(localStorage.getItem(JESTER_MILESTONE_STORAGE_KEY) || '[]');
+      if (Array.isArray(savedMilestones)) {
+        savedMilestones.forEach((n) => {
+          if (JESTER_MILESTONE_THRESHOLDS.includes(Number(n))) {
+            shownJesterMilestones.add(Number(n));
+          }
+        });
+      }
+    } catch {}
+
+    let jesterMilestoneHideTimer = null;
+    let jesterMilestoneFollowTargetX = 0;
+    let jesterMilestoneFollowTargetY = 0;
+    let jesterMilestoneFollowX = 0;
+    let jesterMilestoneFollowY = 0;
+    let jesterMilestoneRafId = 0;
+
+    function updateJesterMilestoneFollowLoop() {
+      if (!jesterMilestoneActor || !jesterMilestoneActor.classList.contains('is-visible')) {
+        jesterMilestoneRafId = 0;
+        return;
+      }
+      jesterMilestoneFollowX += (jesterMilestoneFollowTargetX - jesterMilestoneFollowX) * 0.14;
+      jesterMilestoneFollowY += (jesterMilestoneFollowTargetY - jesterMilestoneFollowY) * 0.14;
+      jesterMilestoneActor.style.setProperty('--jester-follow-x', `${jesterMilestoneFollowX.toFixed(1)}px`);
+      jesterMilestoneActor.style.setProperty('--jester-follow-y', `${jesterMilestoneFollowY.toFixed(1)}px`);
+      jesterMilestoneRafId = requestAnimationFrame(updateJesterMilestoneFollowLoop);
+    }
+
+    document.addEventListener('pointermove', (e) => {
+      if (!jesterMilestoneActor || !jesterMilestoneActor.classList.contains('is-visible')) return;
+      const nx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+      const ny = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
+      jesterMilestoneFollowTargetX = Math.max(-36, Math.min(28, nx * 56));
+      jesterMilestoneFollowTargetY = Math.max(-34, Math.min(34, ny * 52));
+    }, { passive: true });
+
+    function stopJesterMilestoneActor() {
+      clearTimeout(jesterMilestoneHideTimer);
+      jesterMilestoneHideTimer = null;
+      if (!jesterMilestoneActor) return;
+      jesterMilestoneActor.classList.remove('is-speaking');
+      jesterMilestoneActor.classList.remove('is-visible');
+      jesterMilestoneFollowTargetX = 0;
+      jesterMilestoneFollowTargetY = 0;
+      jesterMilestoneFollowX = 0;
+      jesterMilestoneFollowY = 0;
+      jesterMilestoneActor.style.setProperty('--jester-follow-x', '0px');
+      jesterMilestoneActor.style.setProperty('--jester-follow-y', '0px');
+      if (jesterMilestoneRafId) {
+        cancelAnimationFrame(jesterMilestoneRafId);
+        jesterMilestoneRafId = 0;
+      }
+    }
+
+    function triggerJesterMilestone(threshold) {
+      if (!jesterMilestoneActor) return;
+      shownJesterMilestones.add(threshold);
+      try {
+        localStorage.setItem(JESTER_MILESTONE_STORAGE_KEY, JSON.stringify(Array.from(shownJesterMilestones)));
+      } catch {}
+
+      Object.values(jesterMilestoneAudios).forEach((aud) => {
+        if (aud && !aud.paused) {
+          aud.pause();
+          aud.currentTime = 0;
+        }
+      });
+
+
+      stopJesterMilestoneActor();
+      void jesterMilestoneActor.offsetWidth;
+      jesterMilestoneActor.classList.add('is-visible', 'is-speaking');
+      if (!jesterMilestoneRafId) {
+        jesterMilestoneRafId = requestAnimationFrame(updateJesterMilestoneFollowLoop);
       }
 
-      if (jesterSound && jesterSound.getAttribute('src')) {
-        jesterSound.currentTime = 0;
-        jesterSound.volume = 0.7;
-        jesterSound.play().catch(() => {
+      const audioEl = jesterMilestoneAudios[threshold];
+      let durationMs = 3400;
+      if (audioEl && audioEl.getAttribute('src')) {
+        audioEl.currentTime = 0;
+        audioEl.volume = 0.95;
+        const onEnded = () => {
+          audioEl.removeEventListener('ended', onEnded);
+          stopJesterMilestoneActor();
+        };
+        audioEl.addEventListener('ended', onEnded, { once: true });
+        audioEl.play().catch(() => {
           playJesterFallbackSound();
         });
+        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0.5) {
+          durationMs = Math.min(9000, Math.round(audioEl.duration * 1000) + 350);
+        }
       } else {
         playJesterFallbackSound();
       }
-    });
+
+      jesterMilestoneHideTimer = setTimeout(() => {
+        stopJesterMilestoneActor();
+      }, durationMs);
+    }
+
+    function checkJesterMilestoneTrigger(prevCount, nextCount) {
+      if (nextCount <= prevCount) return;
+      for (const threshold of JESTER_MILESTONE_THRESHOLDS) {
+        if (prevCount < threshold && nextCount >= threshold && !shownJesterMilestones.has(threshold)) {
+          triggerJesterMilestone(threshold);
+          break;
+        }
+      }
+    }
+
     console.log('ticket-panel marginTop:', getComputedStyle(document.getElementById('ticket-panel')).marginTop);
-  </script>
+</script>
 </body>
 </html>
