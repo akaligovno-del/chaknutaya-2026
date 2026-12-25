@@ -42,7 +42,7 @@
       background-image: radial-gradient(circle at 50% 0%, #3d060c 0%, #160305 46%, #070203 100%);
       color: #f7ebd2;
       font-family: 'Montserrat', sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
       min-height: 100vh;
     }
 
@@ -1642,6 +1642,85 @@
       }
     }
 
+
+    header,
+    header.fixed {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 40 !important;
+      transform: none !important;
+      translate: none !important;
+      will-change: auto !important;
+      backface-visibility: visible !important;
+    }
+
+
+    /* Закрытые номинации (все кроме 2 и 5) */
+    .nomination-closed-zone {
+      position: relative;
+      overflow: hidden;
+    }
+    .nomination-closed-zone .nomination-closed-content {
+      filter: blur(5px) grayscale(0.55) brightness(0.42);
+      opacity: 0.65;
+      pointer-events: none;
+      user-select: none;
+    }
+    .nomination-closed-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 50%, rgba(18, 3, 6, 0.42), rgba(6, 1, 3, 0.78));
+      cursor: not-allowed;
+      overflow: hidden;
+    }
+    .nomination-closed-overlay .gift-ribbon {
+      height: 112px;
+      opacity: 0.88;
+    }
+    .nomination-closed-badge {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 24px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(48, 8, 13, 0.97), rgba(14, 3, 5, 0.99));
+      border: 1.5px solid rgba(245, 215, 122, 0.88);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88), 0 0 22px rgba(212, 175, 55, 0.32);
+      text-align: center;
+    }
+
+  
+    .nominee-card.is-locked-nominee {
+      opacity: 0.28 !important;
+      filter: grayscale(0.85) brightness(0.32) contrast(1.08) !important;
+      cursor: not-allowed !important;
+      pointer-events: auto;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    .nominee-card.is-locked-nominee::before,
+    .nominee-card.is-locked-nominee::after {
+      opacity: 0.12 !important;
+    }
+    .nominee-grid-3d.has-selection .nominee-card.is-locked-nominee:not(.selected) {
+      opacity: 0.22 !important;
+      filter: grayscale(0.9) brightness(0.26) !important;
+    }
+
   </style>
 </head>
 <body class="relative antialiased selection:bg-[#b31217] selection:text-[#fff1b8]">
@@ -1801,7 +1880,7 @@
   <canvas id="fireworksCanvas"></canvas>
 
   <!-- Фиксированная шапка с прогрессом -->
-  <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-[#120305]/90 border-b border-[#d4af37]/35">
+  <header class="absolute top-0 left-0 right-0 z-40 backdrop-blur-md bg-[#120305]/90 border-b border-[#d4af37]/35">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <a href="#hero" class="flex items-center gap-2 h-11 sm:h-12 max-w-[58vw] overflow-hidden" aria-label="На главную">
         <img src="logo-award.png" alt="Логотип премии" class="max-h-full w-auto object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]" onerror="this.style.display='none';" />
@@ -1809,7 +1888,7 @@
 
       <div class="flex items-center gap-2.5 sm:gap-4">
         <span id="progressCounter" class="px-3 py-1 rounded-full text-sm sm:text-base font-semibold bg-[#3a070d] border border-[#d4af37]/65 text-[#fff1b8]">
-          🎁 Выбрано: 0 / 10
+          🎁 Выбрано: 0 / 2
         </span>
 
         <button id="musicMuteBtn" type="button" aria-label="Выключить музыку" title="Включить / выключить музыку" class="w-8 h-8 rounded-full border border-[#d4af37]/70 bg-[#2b060a]/90 hover:bg-[#520b12] text-[#fff1b8] text-sm flex items-center justify-center transition">
@@ -2204,7 +2283,7 @@
     ];
 
     // === СОХРАНЕНИЕ СОСТОЯНИЯ И ЗАЩИТА ОТ ПОВТОРНОГО ГОЛОСОВАНИЯ ===
-    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted';
+    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted_round_2_5';
     const SESSION_STATE_KEY = 'chaknutaya_2026_session_v1';
 
     function safeGetStorage(key) {
@@ -2490,6 +2569,7 @@
           Object.entries(saved.votes).forEach(([k, v]) => {
             const nomId = Number(k);
             if (nomId >= 1 && nomId <= 10 && typeof v === 'string') {
+              if ((nomId === 2 || nomId === 5) && !['Гиря', 'Слава'].includes(v)) return;
               state.votes[nomId] = v;
             }
           });
@@ -2543,6 +2623,11 @@
 
     function restoreVotesAndPredictionsUI() {
       Object.entries(state.votes).forEach(([nomId, nomineeName]) => {
+        const numId = Number(nomId);
+        if ((numId === 2 || numId === 5) && !['Гиря', 'Слава'].includes(nomineeName)) {
+          delete state.votes[nomId];
+          return;
+        }
         const grid = document.getElementById(`grid-nom-${nomId}`);
         if (!grid) return;
         const card = Array.from(grid.querySelectorAll('.nominee-card')).find(
@@ -3026,24 +3111,43 @@
         });
         quickNav.appendChild(navLink);
 
+        const isOpenNom = nom.id === 2 || nom.id === 5;
         const section = document.createElement('article');
         section.id = `nom-${nom.id}`;
-        section.className = 'deco-frame reveal-item rounded-3xl p-5 sm:p-8 scroll-mt-24';
+        section.className = isOpenNom
+          ? 'deco-frame reveal-item rounded-3xl p-5 sm:p-8 scroll-mt-24'
+          : 'deco-frame reveal-item nomination-closed-zone rounded-3xl p-5 sm:p-8 scroll-mt-24';
+
+        const closedOverlayHtml = isOpenNom ? '' : `
+          <div class="nomination-closed-overlay" onclick="showToast('🎀 Голосование завершено — открыты только номинации №2 и №5');">
+            <div class="gift-ribbon red r-pos-2 dir-left"></div>
+            <div class="gift-ribbon yellow r-pos-5 dir-right"></div>
+            <div class="nomination-closed-badge">
+              <span class="text-2xl">🎀</span>
+              <span class="font-cinzel text-sm sm:text-base uppercase tracking-[0.18em] text-[#f5d77a] font-extrabold">
+                Голосование завершено
+              </span>
+            </div>
+          </div>
+        `;
 
         section.innerHTML = `
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-5 mb-6 border-b border-[#d4af37]/25">
-            <div>
-              <div class="flex items-center gap-2.5 mb-1.5">
-                <span class="px-3 py-1 rounded-full text-sm font-bold bg-[#59070d] border border-[#d4af37]/60 text-[#f5d77a]">
-                  Шакнутая номинация ${nom.id} из 10
-                </span>
-                <span class="text-2xl">${nom.emoji}</span>
+          ${closedOverlayHtml}
+          <div class="${isOpenNom ? '' : 'nomination-closed-content'}">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-5 mb-6 border-b border-[#d4af37]/25">
+              <div>
+                <div class="flex items-center gap-2.5 mb-1.5">
+                  <span class="px-3 py-1 rounded-full text-sm font-bold bg-[#59070d] border border-[#d4af37]/60 text-[#f5d77a]">
+                    Шакнутая номинация ${nom.id} из 10
+                  </span>
+                  <span class="text-2xl">${nom.emoji}</span>
+                </div>
+                <h2 class="font-display text-4xl sm:text-6xl font-bold gold-text">${escapeHtml(nom.title)}</h2>
               </div>
-              <h2 class="font-display text-4xl sm:text-6xl font-bold gold-text">${escapeHtml(nom.title)}</h2>
+              <p class="text-sm sm:text-base text-[#e8d5ae]/85 max-w-xl md:mr-auto md:pl-2 text-left leading-relaxed">${escapeHtml(nom.description)}</p>
             </div>
-            <p class="text-sm sm:text-base text-[#e8d5ae]/85 max-w-xl md:mr-auto md:pl-2 text-left leading-relaxed">${escapeHtml(nom.description)}</p>
+            <div class="nominee-grid-3d grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6" id="grid-nom-${nom.id}"></div>
           </div>
-          <div class="nominee-grid-3d grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6" id="grid-nom-${nom.id}"></div>
         `;
 
         const grid = section.querySelector(`#grid-nom-${nom.id}`);
@@ -3054,6 +3158,12 @@
           card.className = 'nominee-card rounded-2xl p-3.5 sm:p-4 flex flex-col items-center text-center focus:outline-none';
           card.dataset.nomId = nom.id;
           card.dataset.nominee = person.name;
+          const ALLOWED_NOMINEES_OPEN = ['Гиря', 'Слава'];
+          const isAllowedInOpenNom = isOpenNom && ALLOWED_NOMINEES_OPEN.includes(person.name);
+          if (isOpenNom && !isAllowedInOpenNom) {
+            card.classList.add('is-locked-nominee');
+            card.setAttribute('aria-disabled', 'true');
+          }
 
           card.innerHTML = `
             <span class="selected-badge absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#f5d77a] text-[#1a0405] shadow">
@@ -3067,7 +3177,7 @@
               </div>
             </div>
             <span class="font-bold text-xl sm:text-2xl text-[#fff3d1] leading-tight">${escapeHtml(person.name)}</span>
-            <span class="nominee-status text-sm sm:text-base text-[#f5d77a]/90 mt-1.5 font-medium">Голосовать</span>
+            <span class="nominee-status text-sm sm:text-base text-[#f5d77a]/90 mt-1.5 font-medium">${(isOpenNom && !['Гиря', 'Слава'].includes(person.name)) ? 'Недоступно' : 'Голосовать'}</span>
           `;
 
           card.addEventListener('click', () => selectNominee(nom.id, person.name, card));
@@ -3111,6 +3221,7 @@
         btn.textContent = `${nom.emoji} ${nom.title}`;
         btn.addEventListener('click', () => {
           if (!state.isVotingUnlocked) return shakeLockedZones();
+
           if (state.predictions.has(nom.title)) {
             state.predictions.delete(nom.title);
             btn.classList.remove('active');
@@ -3133,6 +3244,11 @@
 
     function selectNominee(nomId, nomineeName, clickedCard) {
       if (!state.isVotingUnlocked) return shakeLockedZones();
+      if ((nomId === 2 || nomId === 5) && !['Гиря', 'Слава'].includes(nomineeName)) {
+        playCancelSound();
+        showToast('В номинациях №2 и №5 голосовать можно только за Гирю и Славу');
+        return;
+      }
       const grid = document.getElementById(`grid-nom-${nomId}`);
 
       if (state.votes[nomId] === nomineeName) {
@@ -3177,9 +3293,10 @@
       spawnSparkBurst(clickedCard);
     }
 
+    const OPEN_NOMINATION_IDS = [2, 5];
     function updateProgress() {
-      const count = Object.keys(state.votes).length;
-      const total = nominations.length;
+      const count = OPEN_NOMINATION_IDS.filter((id) => Boolean(state.votes[id])).length;
+      const total = OPEN_NOMINATION_IDS.length;
       const prefix = state.isVotingUnlocked ? 'Выбрано' : '🎁 Выбрано';
       progressCounter.textContent = `${prefix}: ${count} / ${total}`;
 
@@ -3229,7 +3346,7 @@
           <p class="font-display text-xl sm:text-2xl font-bold text-[#fff3c4]">«Спасибо за голоса! Всё будет подсчитано честно, по-шако-мейнерски»</p>
         </div>
         <div class="rounded-2xl bg-[#190407]/90 border border-[#d4af37]/35 p-4">
-          <div class="text-xs uppercase tracking-[0.18em] text-[#d4af37] font-bold mb-2">Ваши голоса (10 / 10)</div>
+          <div class="text-xs uppercase tracking-[0.18em] text-[#d4af37] font-bold mb-2">Ваши голоса (2 / 2 — открытые номинации)</div>
           ${rowsHtml}
         </div>
         <div class="rounded-2xl bg-[#260509]/80 border border-[#d4af37]/30 p-4">
@@ -3252,7 +3369,7 @@
       }
       if (state.isSubmitting) return;
 
-      const missing = nominations.filter((n) => !state.votes[n.id]);
+      const missing = nominations.filter((n) => OPEN_NOMINATION_IDS.includes(n.id) && !state.votes[n.id]);
       if (missing.length > 0) {
         document.querySelectorAll('.deco-frame.is-hot-nomination').forEach((el) => el.classList.remove('is-hot-nomination'));
         missing.forEach((nom) => {
@@ -3265,7 +3382,7 @@
         validationHint.textContent = `Осталось выбрать кандидатов ещё в ${missing.length} шакнутых номинациях (например: ${missing[0].title}).`;
         validationHint.classList.remove('hidden');
         document.getElementById(`nom-${missing[0].id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast('Заполните все 10 шакнутых номинаций!');
+        showToast('Выберите кандидатов в открытых номинациях №2 и №5!');
         return;
       }
 
