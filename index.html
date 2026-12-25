@@ -2283,14 +2283,29 @@
     ];
 
     // === СОХРАНЕНИЕ СОСТОЯНИЯ И ЗАЩИТА ОТ ПОВТОРНОГО ГОЛОСОВАНИЯ ===
-    // Принудительный сброс старого раунда голосования у всех пользователей
+    // Безусловный сброс локального статуса голосования на том же устройстве без инкогнито
+    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted_round_2_5_v4';
+    const SESSION_STATE_KEY = 'chaknutaya_2026_session_v4';
+    const RESET_MARKER_KEY = 'chaknutaya_2026_reset_done_v4';
     try {
-      localStorage.removeItem('chaknutaya_2026_voted_round_2_5');
-      localStorage.removeItem('chaknutaya_2026_session_v1');
-      localStorage.removeItem('chaknutaya_2026_voted');
+      const keysToRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith('chaknutaya_2026_') || k.includes('voted') || k.includes('chaknutaya'))) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach((k) => localStorage.removeItem(k));
+
+      const sessionKeysToRemove = [];
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const k = sessionStorage.key(i);
+        if (k && (k.startsWith('chaknutaya_') || k.includes('voted'))) {
+          sessionKeysToRemove.push(k);
+        }
+      }
+      sessionKeysToRemove.forEach((k) => sessionStorage.removeItem(k));
     } catch {}
-    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted_round_2_5_v2';
-    const SESSION_STATE_KEY = 'chaknutaya_2026_session_v2';
 
     function safeGetStorage(key) {
       try {
@@ -2333,9 +2348,7 @@
     }
 
     function hasAlreadyVotedLocally() {
-      if (safeGetStorage(VOTE_LOCK_KEY) === '1') return true;
-      const saved = loadSavedSession();
-      return Boolean(saved && saved.voted);
+      return safeGetStorage(VOTE_LOCK_KEY) === '1';
     }
 
     function setVoteLockBadge(isLocked) {
@@ -3855,9 +3868,13 @@
 
     if (new URLSearchParams(location.search).get('reset') === '1') {
       try {
-        localStorage.removeItem(SESSION_STATE_KEY);
-        localStorage.removeItem(JESTER_MILESTONE_STORAGE_KEY);
-        localStorage.removeItem(VOTE_LOCK_KEY);
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('chaknutaya_2026_')) keysToRemove.push(k);
+        }
+        keysToRemove.forEach((k) => localStorage.removeItem(k));
+
         sessionStorage.removeItem('chaknutaya_music_hint_shown');
       } catch {}
       shownJesterMilestones.clear();
