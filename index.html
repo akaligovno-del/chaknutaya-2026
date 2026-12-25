@@ -3287,7 +3287,7 @@
       playSelectSound();
       saveSessionState();
       showToast(`Шакнутая номинация №${nomId}: ${nomineeName}`);
-      checkJesterMilestoneTrigger(prevVotesCount, nextVotesCount);
+      checkJesterMilestoneTrigger(prevVotesCount, nextVotesCount, nomId);
       spawnSparkBurst(clickedCard);
     }
 
@@ -3846,6 +3846,7 @@
         localStorage.removeItem(SESSION_STATE_KEY);
         localStorage.removeItem(JESTER_MILESTONE_STORAGE_KEY);
         localStorage.removeItem(VOTE_LOCK_KEY);
+        localStorage.removeItem(JESTER_NOM_PLAYED_KEY);
         sessionStorage.removeItem('chaknutaya_music_hint_shown');
       } catch {}
       shownJesterMilestones.clear();
@@ -4164,12 +4165,25 @@
       }
     }
 
-    function triggerJesterMilestone(threshold) {
-      if (!jesterMilestoneActor) return;
-      shownJesterMilestones.add(threshold);
+    const JESTER_NOM_PLAYED_KEY = 'chaknutaya_2026_jester_nom_played_v1';
+    const playedJesterNominations = new Set();
+    try {
+      const savedNomPlayed = JSON.parse(localStorage.getItem(JESTER_NOM_PLAYED_KEY) || '[]');
+      if (Array.isArray(savedNomPlayed)) {
+        savedNomPlayed.forEach((id) => {
+          if (OPEN_NOMINATION_IDS.includes(Number(id))) playedJesterNominations.add(Number(id));
+        });
+      }
+    } catch {}
+
+    function persistPlayedJesterNominations() {
       try {
-        localStorage.setItem(JESTER_MILESTONE_STORAGE_KEY, JSON.stringify(Array.from(shownJesterMilestones)));
+        localStorage.setItem(JESTER_NOM_PLAYED_KEY, JSON.stringify(Array.from(playedJesterNominations)));
       } catch {}
+    }
+
+    function triggerJesterMilestone(thresholdOrTrack) {
+      if (!jesterMilestoneActor) return;
 
       Object.values(jesterMilestoneAudios).forEach((aud) => {
         if (aud && !aud.paused) {
@@ -4178,7 +4192,6 @@
         }
       });
 
-
       stopJesterMilestoneActor();
       void jesterMilestoneActor.offsetWidth;
       jesterMilestoneActor.classList.add('is-visible', 'is-speaking');
@@ -4186,7 +4199,7 @@
         jesterMilestoneRafId = requestAnimationFrame(updateJesterMilestoneFollowLoop);
       }
 
-      const audioEl = jesterMilestoneAudios[threshold];
+      const audioEl = jesterMilestoneAudios[thresholdOrTrack];
       let durationMs = 3400;
       if (audioEl && audioEl.getAttribute('src')) {
         audioEl.currentTime = 0;
@@ -4211,14 +4224,18 @@
       }, durationMs);
     }
 
-    function checkJesterMilestoneTrigger(prevCount, nextCount) {
+    function checkJesterMilestoneTrigger(prevCount, nextCount, nomId) {
       if (nextCount <= prevCount) return;
-      for (const threshold of JESTER_MILESTONE_THRESHOLDS) {
-        if (prevCount < threshold && nextCount >= threshold && !shownJesterMilestones.has(threshold)) {
-          triggerJesterMilestone(threshold);
-          break;
-        }
-      }
+      const targetNomId = Number(nomId);
+      if (!OPEN_NOMINATION_IDS.includes(targetNomId)) return;
+      if (playedJesterNominations.has(targetNomId)) return;
+
+      playedJesterNominations.add(targetNomId);
+      persistPlayedJesterNominations();
+
+      const pool = [3, 6, 9];
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      triggerJesterMilestone(chosen);
     }
 
     console.log('ticket-panel marginTop:', getComputedStyle(document.getElementById('ticket-panel')).marginTop);
