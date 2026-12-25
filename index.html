@@ -2283,7 +2283,7 @@
     ];
 
     // === СОХРАНЕНИЕ СОСТОЯНИЯ И ЗАЩИТА ОТ ПОВТОРНОГО ГОЛОСОВАНИЯ ===
-    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted_round_2_5';
+    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted_round_3_5';
     const SESSION_STATE_KEY = 'chaknutaya_2026_session_v1';
 
     function safeGetStorage(key) {
@@ -2622,7 +2622,7 @@
     function restoreVotesAndPredictionsUI() {
       Object.entries(state.votes).forEach(([nomId, nomineeName]) => {
         const numId = Number(nomId);
-        if ((numId === 2 || numId === 5) && !['Гиря', 'Слава'].includes(nomineeName)) {
+        if ((numId === 3 || numId === 5) && !['Гиря', 'Слава'].includes(nomineeName)) {
           delete state.votes[nomId];
           return;
         }
@@ -3109,7 +3109,7 @@
         });
         quickNav.appendChild(navLink);
 
-        const isOpenNom = nom.id === 2 || nom.id === 5;
+        const isOpenNom = nom.id === 3 || nom.id === 5;
         const section = document.createElement('article');
         section.id = `nom-${nom.id}`;
         section.className = isOpenNom
@@ -3117,7 +3117,7 @@
           : 'deco-frame reveal-item nomination-closed-zone rounded-3xl p-5 sm:p-8 scroll-mt-24';
 
         const closedOverlayHtml = isOpenNom ? '' : `
-          <div class="nomination-closed-overlay" onclick="showToast('🎀 Голосование завершено — открыты только номинации №2 и №5');">
+          <div class="nomination-closed-overlay" onclick="showToast('🎀 Голосование завершено — открыты только номинации №3 и №5');">
             <div class="gift-ribbon red r-pos-2 dir-left"></div>
             <div class="gift-ribbon yellow r-pos-5 dir-right"></div>
             <div class="nomination-closed-badge">
@@ -3242,9 +3242,9 @@
 
     function selectNominee(nomId, nomineeName, clickedCard) {
       if (!state.isVotingUnlocked) return shakeLockedZones();
-      if ((nomId === 2 || nomId === 5) && !['Гиря', 'Слава'].includes(nomineeName)) {
+      if ((nomId === 3 || nomId === 5) && !['Гиря', 'Слава'].includes(nomineeName)) {
         playCancelSound();
-        showToast('В номинациях №2 и №5 голосовать можно только за Гирю и Славу');
+        showToast('В номинациях №3 и №5 голосовать можно только за Гирю и Славу');
         return;
       }
       const grid = document.getElementById(`grid-nom-${nomId}`);
@@ -3291,7 +3291,7 @@
       spawnSparkBurst(clickedCard);
     }
 
-    const OPEN_NOMINATION_IDS = [2, 5];
+    const OPEN_NOMINATION_IDS = [3, 5];
     function updateProgress() {
       const count = OPEN_NOMINATION_IDS.filter((id) => Boolean(state.votes[id])).length;
       const total = OPEN_NOMINATION_IDS.length;
@@ -3376,7 +3376,7 @@
         validationHint.textContent = `Осталось выбрать кандидатов ещё в ${missing.length} шакнутых номинациях (например: ${missing[0].title}).`;
         validationHint.classList.remove('hidden');
         document.getElementById(`nom-${missing[0].id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast('Выберите кандидатов в открытых номинациях №2 и №5!');
+        showToast('Выберите кандидатов в открытых номинациях №3 и №5!');
         return;
       }
 
@@ -4165,7 +4165,7 @@
       }
     }
 
-    const JESTER_NOM_PLAYED_KEY = 'chaknutaya_2026_jester_nom_played_v1';
+    const JESTER_NOM_PLAYED_KEY = 'chaknutaya_2026_jester_nom_played_v2';
     const playedJesterNominations = new Set();
     try {
       const savedNomPlayed = JSON.parse(localStorage.getItem(JESTER_NOM_PLAYED_KEY) || '[]');
