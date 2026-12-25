@@ -1645,12 +1645,12 @@
 
     header,
     header.fixed {
-      position: absolute !important;
+      position: fixed !important;
       top: 0 !important;
       left: 0 !important;
       right: 0 !important;
       width: 100% !important;
-      z-index: 40 !important;
+      z-index: 9990 !important;
       transform: none !important;
       translate: none !important;
       will-change: auto !important;
@@ -1880,7 +1880,7 @@
   <canvas id="fireworksCanvas"></canvas>
 
   <!-- Фиксированная шапка с прогрессом -->
-  <header class="absolute top-0 left-0 right-0 z-40 backdrop-blur-md bg-[#120305]/90 border-b border-[#d4af37]/35">
+  <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-[#120305]/90 border-b border-[#d4af37]/35">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <a href="#hero" class="flex items-center gap-2 h-11 sm:h-12 max-w-[58vw] overflow-hidden" aria-label="На главную">
         <img src="logo-award.png" alt="Логотип премии" class="max-h-full w-auto object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]" onerror="this.style.display='none';" />
@@ -2283,29 +2283,8 @@
     ];
 
     // === СОХРАНЕНИЕ СОСТОЯНИЯ И ЗАЩИТА ОТ ПОВТОРНОГО ГОЛОСОВАНИЯ ===
-    // Безусловный сброс локального статуса голосования на том же устройстве без инкогнито
-    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted_round_2_5_v4';
-    const SESSION_STATE_KEY = 'chaknutaya_2026_session_v4';
-    const RESET_MARKER_KEY = 'chaknutaya_2026_reset_done_v4';
-    try {
-      const keysToRemove = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && (k.startsWith('chaknutaya_2026_') || k.includes('voted') || k.includes('chaknutaya'))) {
-          keysToRemove.push(k);
-        }
-      }
-      keysToRemove.forEach((k) => localStorage.removeItem(k));
-
-      const sessionKeysToRemove = [];
-      for (let i = 0; i < sessionStorage.length; i++) {
-        const k = sessionStorage.key(i);
-        if (k && (k.startsWith('chaknutaya_') || k.includes('voted'))) {
-          sessionKeysToRemove.push(k);
-        }
-      }
-      sessionKeysToRemove.forEach((k) => sessionStorage.removeItem(k));
-    } catch {}
+    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted_round_2_5';
+    const SESSION_STATE_KEY = 'chaknutaya_2026_session_v1';
 
     function safeGetStorage(key) {
       try {
@@ -2342,13 +2321,15 @@
         votes: state.votes,
         predictions: Array.from(state.predictions),
         bonusNote: bonusNoteInput ? bonusNoteInput.value : '',
-        voted: hasAlreadyVotedLocally()
+        voted: false
       };
       safeSetStorage(SESSION_STATE_KEY, JSON.stringify(payload));
     }
 
     function hasAlreadyVotedLocally() {
-      return safeGetStorage(VOTE_LOCK_KEY) === '1';
+      if (safeGetStorage(VOTE_LOCK_KEY) === '1') return true;
+      const saved = loadSavedSession();
+      return Boolean(saved && saved.voted);
     }
 
     function setVoteLockBadge(isLocked) {
@@ -2367,12 +2348,10 @@
     }
 
     function lockVotingLocally() {
-      safeSetStorage(VOTE_LOCK_KEY, '1');
-      setVoteLockBadge(true);
-      finishVotingBtn.disabled = true;
-      finishVotingBtn.innerHTML = '<span>✓ Голос уже отправлен</span>';
-      validationHint.textContent = 'С этого устройства голос уже учтён — повторная отправка заблокирована.';
-      validationHint.classList.remove('hidden');
+      setVoteLockBadge(false);
+      finishVotingBtn.disabled = !state.isVotingUnlocked;
+      finishVotingBtn.innerHTML = '<span>🎆 Отправить голос</span>';
+      validationHint.classList.add('hidden');
       saveSessionState();
     }
 
@@ -3381,11 +3360,7 @@
 
     async function handleFinishVoting() {
       if (!state.isVotingUnlocked) return shakeLockedZones();
-      if (hasAlreadyVotedLocally()) {
-        lockVotingLocally();
-        showToast('С этого устройства голос уже учтён!');
-        return;
-      }
+
       if (state.isSubmitting) return;
 
       const missing = nominations.filter((n) => OPEN_NOMINATION_IDS.includes(n.id) && !state.votes[n.id]);
@@ -3868,13 +3843,9 @@
 
     if (new URLSearchParams(location.search).get('reset') === '1') {
       try {
-        const keysToRemove = [];
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith('chaknutaya_2026_')) keysToRemove.push(k);
-        }
-        keysToRemove.forEach((k) => localStorage.removeItem(k));
-
+        localStorage.removeItem(SESSION_STATE_KEY);
+        localStorage.removeItem(JESTER_MILESTONE_STORAGE_KEY);
+        localStorage.removeItem(VOTE_LOCK_KEY);
         sessionStorage.removeItem('chaknutaya_music_hint_shown');
       } catch {}
       shownJesterMilestones.clear();
