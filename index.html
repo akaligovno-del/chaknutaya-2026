@@ -2283,8 +2283,14 @@
     ];
 
     // === СОХРАНЕНИЕ СОСТОЯНИЯ И ЗАЩИТА ОТ ПОВТОРНОГО ГОЛОСОВАНИЯ ===
-    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted_round_2_5';
-    const SESSION_STATE_KEY = 'chaknutaya_2026_session_v1';
+    // Принудительный сброс старого раунда голосования у всех пользователей
+    try {
+      localStorage.removeItem('chaknutaya_2026_voted_round_2_5');
+      localStorage.removeItem('chaknutaya_2026_session_v1');
+      localStorage.removeItem('chaknutaya_2026_voted');
+    } catch {}
+    const VOTE_LOCK_KEY = 'chaknutaya_2026_voted_round_2_5_v2';
+    const SESSION_STATE_KEY = 'chaknutaya_2026_session_v2';
 
     function safeGetStorage(key) {
       try {
